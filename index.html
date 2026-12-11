@@ -820,7 +820,14 @@ tr:hover td{background:rgba(255,255,255,.02);}
 @media(min-width:900px){#fab-tools{bottom:22px;}}
 /* ═══════════════ HELWAN BRAND REFRESH ═══════════════ */
 .brand-mark{width:52px;height:52px;display:block;color:var(--amber);filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));}
-.login-logo .brand-mark{width:74px;height:74px;margin:0 auto 14px;padding:11px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));border:1px solid var(--border2);}
+.login-logo .sanad-logo-wrap{position:relative;width:118px;height:118px;margin:0 auto 10px;display:grid;place-items:center;}
+.login-logo .sanad-logo-wrap::before{content:'';position:absolute;inset:8px;border:1px solid rgba(226,171,92,.55);border-radius:50%;animation:sanad-orbit 12s linear infinite;}
+.login-logo .sanad-logo-wrap::after{content:'';position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,rgba(226,171,92,.2),transparent 68%);animation:sanad-breathe 3.4s ease-in-out infinite;}
+.login-logo .sanad-logo{position:relative;z-index:1;width:108px;height:108px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 8px 22px rgba(226,171,92,.24));animation:sanad-float 4.2s ease-in-out infinite;}
+.login-logo .sanad-brand-name{font-size:12px;color:#d7b77f;letter-spacing:.5px;margin:0 0 8px;}
+@keyframes sanad-orbit{to{transform:rotate(360deg);}}
+@keyframes sanad-breathe{0%,100%{transform:scale(.9);opacity:.42;}50%{transform:scale(1.06);opacity:.9;}}
+@keyframes sanad-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
 .topbar-logo .brand-mark{width:38px;height:38px;}
 .splash-icon .brand-mark{width:88px;height:88px;color:#f2b85f;}
 .login-box{background:linear-gradient(155deg,rgba(25,39,50,.97),rgba(12,22,30,.98));border-color:rgba(226,171,92,.32);border-radius:26px;box-shadow:0 26px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);}
@@ -839,7 +846,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
 input,select,textarea{accent-color:var(--amber);}
 button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 @media print{#fab-tools{display:none!important;}}
-@media(prefers-reduced-motion:reduce){.nav-item.active .ico,.mob-nav-btn.active .ico{animation:none;}}
+@media(prefers-reduced-motion:reduce){.nav-item.active .ico,.mob-nav-btn.active .ico{animation:none;}.login-logo .sanad-logo,.login-logo .sanad-logo-wrap::before,.login-logo .sanad-logo-wrap::after{animation:none!important;}}
 </style>
 </head>
 <body>
@@ -860,7 +867,8 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 <div id="login-screen">
   <div class="login-box">
     <div class="login-logo">
-      <svg class="brand-mark" aria-hidden="true"><use href="#helwan-mark"/></svg>
+      <div class="sanad-logo-wrap"><img class="sanad-logo" src="./sanad-digital-logo.png" alt="شعار سند الرقمية"></div>
+      <div class="sanad-brand-name">سند الرقمية · SANAD DIGITAL</div>
       <h1>خزان سماد حلوان</h1>
       <p>حازم أمين</p>
     </div>
