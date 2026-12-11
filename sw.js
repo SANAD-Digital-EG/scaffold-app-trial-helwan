@@ -1,5 +1,5 @@
 // Service Worker — منظومة الشدة المعدنية v13.0
-const CACHE = 'scaffold-helwan-trial-v1';
+const CACHE = 'scaffold-v13.0';
 const ASSETS = [
   './',
   './index.html',
@@ -42,12 +42,6 @@ self.addEventListener('fetch', e => {
         headers: {'Content-Type': 'application/json'}
       }))
     );
-    return;
-  }
-
-  // Trial endpoint/key are public config but must not be served from stale cache.
-  if (url.pathname.endsWith('/trial-config.js')) {
-    e.respondWith(fetch(e.request, {cache:'no-store'}));
     return;
   }
 

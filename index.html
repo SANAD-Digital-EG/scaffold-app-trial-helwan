@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>خزان سماد حلوان v13 — حسن القاضي</title>
+<title>منظومة الشدة المعدنية v13 — حسن القاضي</title>
 <!-- PWA -->
 <meta name="application-name" content="منظومة الشدة">
 <meta name="description" content="منظومة إدارة الشدة المعدنية والسقالات — حسن شريف القاضي">
@@ -831,12 +831,12 @@ tr:hover td{background:rgba(255,255,255,.02);}
   <div class="login-box">
     <div class="login-logo">
       <span class="icon">🏗️</span>
-      <h1>خزان سماد حلوان</h1>
+      <h1>منظومة الشدة المعدنية</h1>
       <p>حسن شريف القاضي</p>
     </div>
     <div class="login-field">
-      <label>البريد الإلكتروني</label>
-      <input type="text" id="li-user" placeholder="name@example.com" autocomplete="username">
+      <label>اسم المستخدم</label>
+      <input type="text" id="li-user" placeholder="hassan" autocomplete="username">
     </div>
     <div class="login-field">
       <label>كلمة السر</label>
@@ -854,7 +854,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
 <!-- ══════════ SPLASH ══════════ -->
 <div id="splash">
   <div class="splash-icon">🏗️</div>
-  <div class="splash-title">خزان سماد حلوان</div>
+  <div class="splash-title">منظومة الشدة المعدنية</div>
   <div class="splash-sub">حسن شريف القاضي</div>
   <div class="splash-ver" id="splash-ver-txt">الإصدار ...</div>
   <div class="splash-bar-wrap"><div class="splash-bar" id="splash-bar"></div></div>
@@ -867,7 +867,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
   <div id="topbar">
     <div class="topbar-logo">
       <span class="ico">🏗️</span>
-      <div><h1>خزان سماد حلوان</h1><span id="site-label">حسن شريف القاضي</span></div>
+      <div><h1>منظومة الشدة المعدنية</h1><span id="site-label">حسن شريف القاضي</span></div>
     </div>
     <div class="topbar-info">
       <div class="tb-info-item">
@@ -1518,6 +1518,8 @@ tr:hover td{background:rgba(255,255,255,.02);}
             <div class="fg"><label>اسم الموقع</label><input type="text" id="s-name" placeholder="اسم الموقع"></div>
             <div class="fg"><label>اسم المشرف</label><input type="text" id="s-sup-name" placeholder="اسم المشرف"></div>
             <div class="fg"><label>رقم واتساب المشرف</label><input type="text" id="s-sup-phone" placeholder="01xxxxxxxxx"></div>
+            <div class="fg"><label>إيميل المشرف</label><input type="email" id="s-sup-email" placeholder="email@app.com"></div>
+            <div class="fg"><label>كلمة سر المشرف</label><input type="text" id="s-sup-pass" placeholder="كلمة السر" autocomplete="off"></div>
             <div class="fg">
               <label>رابط Google Maps</label>
               <input type="text" id="s-maps" placeholder="https://maps.google.com/..." oninput="extractCoords()">
@@ -1939,12 +1941,10 @@ tr:hover td{background:rgba(255,255,255,.02);}
 <!-- TOAST -->
 <div id="toast"></div>
 
-<script src="./trial-config.js"></script>
 <script>
 // ══════════════ CONFIG ══════════════
-const TRIAL_CONFIG = window.SCAFFOLD_TRIAL_CONFIG || {};
-const SB = String(TRIAL_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
-const KEY = String(TRIAL_CONFIG.publishableKey || '');
+const SB = 'https://fosjfchemcugdjiziazc.supabase.co';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvc2pmY2hlbWN1Z2RqaXppYXpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk5NjgsImV4cCI6MjExMjE2NTk2OH0.i6NRfBN8qk_3SS2lc7gHXrXYTzs22G0NPj6GfC7HqrY';
 const APP_VER = 'v13.0';
 async function forceUpdate(){
   const btn=document.getElementById('update-btn');
@@ -1966,10 +1966,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       else el.textContent=APP_VER;
     }
   });
-  document.title=`خزان سماد حلوان — ${APP_VER}`;
+  document.title=`منظومة الشدة المعدنية — ${APP_VER}`;
 });
 
-let TOKEN=null, REFRESH_TOKEN=null, SESSION_EXPIRES=0, UID=null, ROLE='supervisor', SITE_ID=null;
+let TOKEN=null, UID=null, ROLE='admin', SITE_ID=null;
 let SITES=[], ITEMS=[], CONS=[];
 
 // ══════════════ THEME ══════════════
@@ -2037,8 +2037,7 @@ function runSplash(onDone){
 
 // ══════════════ HTTP ══════════════
 async function api(method,path,body){
-  if(!SB||!KEY) throw new Error('أكمل إعداد رابط ومفتاح Supabase في trial-config.js');
-  const h={'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal','Authorization':'Bearer '+(TOKEN||KEY)};
+  const h={'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal','Authorization':'Bearer '+KEY};
   const r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
   if(!r.ok){const e=await r.text();throw new Error(e);}
   const t=await r.text();return t?JSON.parse(t):[];
@@ -2115,88 +2114,110 @@ const POST=(p,b)=>api('POST',p,b);
 const PATCH=(p,b)=>api('PATCH',p,b);
 const DEL=p=>api('DELETE',p);
 
-// ══════════════ Supabase Auth ══════════════
-async function authRequest(path, method='POST', body=null, accessToken=null){
-  if(!SB||!KEY) throw new Error('أكمل إعداد trial-config.js أولاً');
-  const headers={'apikey':KEY,'Content-Type':'application/json'};
-  if(accessToken) headers.Authorization='Bearer '+accessToken;
-  const res=await fetch(SB+path,{method,headers,body:body?JSON.stringify(body):undefined});
-  const text=await res.text(); let data={};
-  try{data=text?JSON.parse(text):{};}catch(_){data={message:text};}
-  if(!res.ok) throw new Error(data.msg||data.message||data.error_description||'تعذر تسجيل الدخول');
-  return data;
+// ══════════════ AUTH (independent - no Supabase Auth) ══════════════
+// Simple hash for password storage check (SHA-256 via subtle crypto)
+// ══════════════ SECURITY HELPERS ══════════════
+const MAX_ATTEMPTS=5, LOCK_MS=15*60*1000;
+function _lockKey(email){return 'sc_lock_'+btoa(email).slice(0,16);}
+function checkLock(email){
+  try{
+    const d=JSON.parse(localStorage.getItem(_lockKey(email))||'null');
+    if(!d)return null;
+    if(Date.now()>d.until){localStorage.removeItem(_lockKey(email));return null;}
+    return Math.ceil((d.until-Date.now())/60000);
+  }catch(e){return null;}
 }
-function persistAuth(data){
-  TOKEN=data.access_token||TOKEN;
-  REFRESH_TOKEN=data.refresh_token||REFRESH_TOKEN;
-  SESSION_EXPIRES=Number(data.expires_at||((Date.now()/1000)+(data.expires_in||3600)));
-  if(data.user?.id) UID=data.user.id;
-  localStorage.setItem('sc_auth_session',JSON.stringify({access_token:TOKEN,refresh_token:REFRESH_TOKEN,expires_at:SESSION_EXPIRES,uid:UID}));
+function recordFail(email){
+  try{
+    const k=_lockKey(email);
+    const d=JSON.parse(localStorage.getItem(k)||'{"count":0,"until":0}');
+    d.count=(d.count||0)+1;
+    if(d.count>=MAX_ATTEMPTS) d.until=Date.now()+LOCK_MS;
+    localStorage.setItem(k,JSON.stringify(d));
+    return MAX_ATTEMPTS-d.count;
+  }catch(e){return 0;}
 }
-function clearAuth(){
-  TOKEN=null;REFRESH_TOKEN=null;SESSION_EXPIRES=0;UID=null;ROLE='supervisor';SITE_ID=null;
-  localStorage.removeItem('sc_auth_session');localStorage.removeItem('sc_session');
+function clearFail(email){
+  try{localStorage.removeItem(_lockKey(email));}catch(e){}
 }
-async function checkTrialStatus(){
-  if(!SB||!KEY) throw new Error('أكمل إعداد trial-config.js أولاً');
-  const res=await fetch(SB+'/rest/v1/trial_settings?select=expires_at&singleton=eq.true',{headers:{apikey:KEY,Authorization:'Bearer '+(TOKEN||KEY)}});
-  if(!res.ok) throw new Error('قاعدة التجربة لم تُجهز بعد. اتبع خطوات SUPABASE-SETUP.md');
-  const rows=await res.json();
-  if(!rows?.length) throw new Error('إعداد التجربة غير موجود. نفّذ ملف SUPABASE-SETUP.sql');
-  if(Date.now()>=Date.parse(rows[0].expires_at)) throw new Error('انتهت مدة التجربة المحددة لهذا الموقع');
+function getFingerprint(){
+  return btoa([navigator.language,screen.colorDepth,screen.width+'x'+screen.height,Intl.DateTimeFormat().resolvedOptions().timeZone].join('|')).slice(0,32);
 }
-async function loadAuthProfile(userId){
-  const rows=await api('GET',`/rest/v1/user_profiles?id=eq.${encodeURIComponent(userId)}&select=id,full_name,email,role,site_id`);
-  if(!rows?.length) throw new Error('حسابك غير مضاف للموقع التجريبي. اطلب من المسؤول تفعيله.');
-  return rows[0];
+
+async function hashPass(pass){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
+
 async function doLogin(){
-  const email=document.getElementById('li-user').value.trim().toLowerCase();
+  const raw=document.getElementById('li-user').value.trim();
   const pass=document.getElementById('li-pass').value;
-  if(!email||!pass){showLoginErr('أدخل البريد الإلكتروني وكلمة السر');return;}
-  if(!email.includes('@')){showLoginErr('اكتب البريد الإلكتروني كاملًا');return;}
+  if(!raw||!pass){showLoginErr('أدخل اسم المستخدم وكلمة السر');return;}
+  const email=raw.includes('@')?raw:raw+'@app.com';
+  // Check lockout
+  const locked=checkLock(email);
+  if(locked){showLoginErr(`الحساب مقفل مؤقتاً — حاول بعد ${locked} دقيقة`);return;}
   try{
-    await checkTrialStatus();
-    const auth=await authRequest('/auth/v1/token?grant_type=password','POST',{email,password:pass});
-    persistAuth(auth);
-    if(!UID) throw new Error('لم يرجع Supabase هوية الحساب');
-    const profile=await loadAuthProfile(UID);
-    clearFail(email);
-    await boot(profile);
-  }catch(e){
-    clearAuth();
-    showLoginErr(e.message||'بيانات الدخول غير صحيحة');
-  }
-}
-function showLoginErr(msg){
-  const el=document.getElementById('li-err');el.textContent=msg;el.style.display='block';
-}
-document.getElementById('li-pass').onkeydown=e=>{if(e.key==='Enter')doLogin();};
-async function doLogout(){
-  try{if(TOKEN)await authRequest('/auth/v1/logout','POST',null,TOKEN);}catch(_){}
-  clearAuth();sessionStorage.clear();
-  document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';
-  document.getElementById('li-err').style.display='none';document.getElementById('li-user').value='';document.getElementById('li-pass').value='';
-}
-async function checkSession(){
-  document.getElementById('login-screen').style.display='flex';
-  try{
-    const s=JSON.parse(localStorage.getItem('sc_auth_session')||'null');
-    if(!s?.refresh_token) { clearAuth(); return; }
-    TOKEN=s.access_token||null;REFRESH_TOKEN=s.refresh_token;SESSION_EXPIRES=Number(s.expires_at||0);UID=s.uid||null;
-    if(!TOKEN||SESSION_EXPIRES*1000<Date.now()+60000){
-      const refreshed=await authRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:REFRESH_TOKEN});
-      persistAuth(refreshed);
+    const h={'apikey':KEY,'Content-Type':'application/json','Authorization':'Bearer '+KEY};
+    const r=await fetch(SB+`/rest/v1/user_profiles?email=eq.${encodeURIComponent(email)}&select=*`,{headers:h});
+    const users=await r.json();
+    if(!users||!users.length){recordFail(email);throw new Error('بيانات الدخول غير صحيحة');}
+    const u=users[0];
+    const hashed=await hashPass(pass);
+    if(u.password_hash!==hashed){
+      const rem=recordFail(email);
+      if(rem<=0) throw new Error('تم قفل الحساب 15 دقيقة بسبب كثرة المحاولات');
+      throw new Error(`بيانات الدخول غير صحيحة — تبقى ${rem} محاولة`);
     }
-    const user=await authRequest('/auth/v1/user','GET',null,TOKEN);
-    UID=user.id;persistAuth({access_token:TOKEN,refresh_token:REFRESH_TOKEN,expires_at:SESSION_EXPIRES,user});
-    await checkTrialStatus();
-    const profile=await loadAuthProfile(UID);
-    await boot(profile);
+    clearFail(email);
+    UID=u.id;ROLE=u.role||'supervisor';SITE_ID=u.site_id||null;
+    const fp=getFingerprint();
+    const session={uid:u.id,role:u.role,site_id:u.site_id,name:u.full_name,email:u.email,exp:Date.now()+8*3600000,fp};
+    localStorage.setItem('sc_session',JSON.stringify(session));
+    await boot(u);
   }catch(e){
-    clearAuth();document.getElementById('login-screen').style.display='flex';
-    if(e?.message&&!/JWT|refresh token|invalid/i.test(e.message))showLoginErr(e.message);
+    showLoginErr(e.message);
   }
+}
+
+function showLoginErr(msg){
+  const el=document.getElementById('li-err');
+  el.textContent=msg;el.style.display='block';
+}
+
+document.getElementById('li-pass').onkeydown=e=>{if(e.key==='Enter')doLogin();};
+
+function doLogout(){
+  UID=null;ROLE='admin';SITE_ID=null;TOKEN=null;
+  localStorage.removeItem('sc_session');
+  sessionStorage.clear();
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('li-err').style.display='none';
+  document.getElementById('li-user').value='';
+  document.getElementById('li-pass').value='';
+}
+
+async function checkSession(){
+  document.getElementById('login-screen').style.display='none';
+  try{
+    const s=JSON.parse(localStorage.getItem('sc_session')||'null');
+    if(s&&s.exp>Date.now()){
+      // fingerprint check (soft — doesn't block but refreshes)
+      const fp=getFingerprint();
+      if(s.fp&&s.fp!==fp){
+        // different device/browser — require fresh login
+        localStorage.removeItem('sc_session');
+        document.getElementById('login-screen').style.display='flex';
+        return;
+      }
+      UID=s.uid;ROLE=s.role||'admin';SITE_ID=s.site_id||null;
+      await boot({id:s.uid,role:s.role,site_id:s.site_id,full_name:s.name,email:s.email});
+      return;
+    }
+  }catch(e){}
+  localStorage.removeItem('sc_session');
+  document.getElementById('login-screen').style.display='flex';
 }
 
 // ══════════════ BOOT ══════════════
@@ -2207,13 +2228,16 @@ async function boot(profile){
   // use passed profile or fetch it
   if(!profile){
     try{
-      profile=await loadAuthProfile(UID);
+      const h={'apikey':KEY,'Content-Type':'application/json','Authorization':'Bearer '+KEY};
+      const r=await fetch(SB+`/rest/v1/user_profiles?id=eq.${UID}&select=*`,{headers:h});
+      const p=await r.json();
+      if(p&&p[0])profile=p[0];
     }catch(e){}
   }
-  if(profile){ROLE=profile.role==='admin'?'admin':'supervisor';SITE_ID=profile.site_id||null;} else {throw new Error('ملف المستخدم غير موجود');}
+  if(profile){ROLE=profile.role||'admin';SITE_ID=profile.site_id||null;}
 
   document.getElementById('u-role').textContent=ROLE==='admin'?'أدمن':'مشرف';
-  const fullName=profile?.full_name||profile?.email||'مستخدم التجربة';
+  const fullName=profile?.full_name||'حسن القاضي';
   document.getElementById('u-name').textContent=fullName;
   // populate topbar account
   const tbAcc=document.getElementById('tb-account');
@@ -2519,7 +2543,7 @@ function renderMvTable(rows,showDir=false,canDelete=false){
     const dir=r.direction||'رئيسي';
     const typeBadge=`<span class="badge badge-${r.movement_type}" style="font-size:11px">${r.movement_type||'—'}</span>`;
     const dirBadge=showDir?`<td><span class="badge badge-${dir==='داخلي'?'داخلي':dir==='تحويل'?'تحويل':'تسوية'}" style="font-size:10px">${dir}</span></td>`:'';
-    const attCell=attachmentLink(r.attachment_url,'📎 مرفق');
+    const attCell=r.attachment_url?`<a href="${r.attachment_url}" target="_blank" class="att-link">📎 مرفق</a>`:'';
     const delBtn=showDel?`<td><button class="btn-del-mv" onclick="deleteMv('${r.id}')" title="حذف الحركة">🗑️</button></td>`:'';
     const delMob=showDel?`<div class="mob-card-row" style="justify-content:flex-end"><button class="btn-del-mv" onclick="deleteMv('${r.id}')">🗑️ حذف الحركة</button></div>`:'';
     desk+=`<tr>
@@ -2549,7 +2573,7 @@ function renderMvTable(rows,showDir=false,canDelete=false){
         <span class="mob-card-val">${r.movement_date||'—'}</span>
       </div>
       ${r.note?`<div class="mob-card-row"><span class="mob-card-label">📝 ملاحظة</span><span class="mob-card-val" style="color:var(--text3);font-size:12px">${r.note}</span></div>`:''}
-      ${r.attachment_url?`<div class="mob-card-row"><span class="mob-card-label">📎 مرفق</span><span class="mob-card-val">${attachmentLink(r.attachment_url,'عرض المرفق')}</span></div>`:''}
+      ${r.attachment_url?`<div class="mob-card-row"><span class="mob-card-label">📎 مرفق</span><span class="mob-card-val"><a href="${r.attachment_url}" target="_blank" class="att-link">عرض المرفق</a></span></div>`:''}
       ${delMob}
     </div>`;
   });
@@ -3513,8 +3537,8 @@ async function saveSite(){
   const name=document.getElementById('s-name').value.trim();
   const supName=document.getElementById('s-sup-name').value.trim();
   const supPhone=document.getElementById('s-sup-phone').value.trim();
-  const supEmail='';
-  const supPass='';
+  const supEmail=document.getElementById('s-sup-email').value.trim();
+  const supPass=document.getElementById('s-sup-pass').value.trim();
   const mapsUrl=document.getElementById('s-maps').value.trim();
   const lat=document.getElementById('s-lat').value;
   const lng=document.getElementById('s-lng').value;
@@ -3534,7 +3558,25 @@ async function saveSite(){
       // Show opening balances form for new site
       showOpeningBalancesForm(siteId, name);
     }
-    // Trial users are provisioned through Supabase Auth, never by storing passwords in this page.
+    if(supEmail&&supPass&&siteId){
+      toast('جاري إنشاء حساب المشرف...','ok');
+      try{
+        const hashed=await hashPass(supPass);
+        const newId=crypto.randomUUID();
+        await api('POST','/rest/v1/user_profiles',[{
+          id:newId,full_name:supName||name+' مشرف',
+          email:supEmail,password_hash:hashed,
+          role:'supervisor',site_id:siteId
+        }]);
+        toast('تم إنشاء حساب المشرف ✅','ok');
+        if(supPhone){
+          const phone='+20'+supPhone.replace(/^0/,'');
+          const msg=`مرحباً ${supName||''}،\nتم إنشاء حسابك في منظومة الشدة المعدنية.\n\n🔗 الرابط: https://hassanelkadey015-gif.github.io/scaffold-app/\n📧 الإيميل: ${supEmail}\n🔑 كلمة السر: ${supPass}\n\n📋 صلاحياتك: مشاهدة وتسجيل حركات موقع ${name} فقط\n\nإشراف: حسن القاضي`;
+          const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+          if(confirm('هل تريد إرسال بيانات الدخول على واتساب المشرف؟'))window.open(waUrl,'_blank');
+        }
+      }catch(ex){toast('خطأ في إنشاء الحساب: '+ex.message,'err');}
+    }
     clearSiteForm();
     await loadSites();
     fillSelects();
@@ -3673,7 +3715,6 @@ async function loadItemsList(){
 function go(name){
   // block admin-only sections for supervisor
   const adminOnly=['sites-mgmt','users-mgmt','contractors-mgmt','items-mgmt','mv-transfer'];
-  if(name==='users-mgmt'){toast('إدارة الدخول من Supabase Auth؛ لا تُحفظ كلمات المرور داخل التطبيق.','err');return;}
   if(ROLE!=='admin'&&adminOnly.includes(name)){toast('هذا القسم للأدمن فقط','err');return;}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   if(name==='reports') setTimeout(initReportSelects,0);
@@ -4079,11 +4120,64 @@ function editUserById(id,fullName,email,role,siteId){
 }
 
 async function saveUser(){
-  toast('إضافة الحسابات تتم من Supabase Auth، ثم يُنشأ ملف المستخدم من المسؤول. لا تُدخل كلمة مرور هنا.','err');
+  const editId=document.getElementById('u-edit-id').value;
+  const fullName=document.getElementById('u-fullname').value.trim();
+  const email=document.getElementById('u-email').value.trim();
+  const pass=document.getElementById('u-pass').value.trim();
+  const role=document.getElementById('u-role-sel').value;
+  const siteId=document.getElementById('u-site-sel').value||null;
+  const phone=document.getElementById('u-phone').value.trim();
+
+  if(!fullName){toast('أدخل الاسم الكامل','err');return;}
+  if(!editId&&!email){toast('أدخل الإيميل','err');return;}
+  if(!editId&&!pass){toast('أدخل كلمة السر','err');return;}
+  if(role==='supervisor'&&!siteId){toast('اختر الموقع للمشرف','err');return;}
+
+  try{
+    const siteName=siteId?(SITES.find(s=>s.id===siteId)||{name:''}).name:'جميع المواقع';
+    if(editId){
+      const upd={full_name:fullName,role,site_id:role==='supervisor'?siteId:null};
+      if(email)upd.email=email;
+      if(pass){upd.password_hash=await hashPass(pass);}
+      await api('PATCH',`/rest/v1/user_profiles?id=eq.${editId}`,upd);
+      toast('تم تحديث المستخدم ✅','ok');
+      // send new pass via whatsapp if phone
+      if(phone&&pass){
+        const wp='+20'+phone.replace(/^0/,'');
+        const msg=`مرحباً ${fullName}،\nتم تحديث بيانات دخولك.\n\n🔗 الرابط: https://hassanelkadey015-gif.github.io/scaffold-app/\n📧 الإيميل: ${email}\n🔑 كلمة السر الجديدة: ${pass}\n\nإشراف: حسن القاضي`;
+        if(confirm('إرسال كلمة السر الجديدة على واتساب؟'))window.open(`https://wa.me/${wp}?text=${encodeURIComponent(msg)}`,'_blank');
+      }
+    }else{
+      // Create new user directly in user_profiles (no Supabase Auth)
+      const newId=crypto.randomUUID();
+      const hashed=await hashPass(pass);
+      const newUser={
+        id:newId,full_name:fullName,email,password_hash:hashed,
+        role,site_id:role==='supervisor'?siteId:null
+      };
+      await api('POST','/rest/v1/user_profiles',[newUser]);
+      toast('تم إنشاء المستخدم ✅','ok');
+      if(phone){
+        const wp='+20'+phone.replace(/^0/,'');
+        const siteLine=role==='supervisor'?`\n📋 صلاحياتك: مشاهدة وتسجيل حركات موقع ${siteName} فقط`:'\n📋 صلاحياتك: أدمن — جميع المواقع';
+        const msg=`مرحباً ${fullName}،\nتم إنشاء حسابك في منظومة الشدة المعدنية.\n\n🔗 الرابط: https://hassanelkadey015-gif.github.io/scaffold-app/\n📧 الإيميل: ${email}\n🔑 كلمة السر: ${pass}${siteLine}\n\nإشراف: حسن القاضي`;
+        if(confirm('إرسال بيانات الدخول على واتساب؟'))window.open(`https://wa.me/${wp}?text=${encodeURIComponent(msg)}`,'_blank');
+      }
+    }
+    clearUserForm();
+    await loadUsersList();
+  }catch(e){toast('خطأ: '+e.message,'err');}
 }
+
 async function deleteUser(userId,userName){
-  toast('حذف الحسابات يتم من لوحة Supabase Auth بعد مراجعة صلاحياته.','err');
+  if(!confirm(`هل أنت متأكد من حذف المستخدم "${userName}"؟\nسيتم حذف حسابه نهائياً`))return;
+  try{
+    await api('DELETE',`/rest/v1/user_profiles?id=eq.${userId}`);
+    toast('تم حذف المستخدم ✅','ok');
+    await loadUsersList();
+  }catch(e){toast('خطأ في الحذف: '+e.message,'err');}
 }
+
 
 function togglePass(){
   const inp=document.getElementById('li-pass');
@@ -4209,7 +4303,7 @@ async function loadDeductLog(){
     if(!rows.length){document.getElementById('deduct-log-wrap').innerHTML='<div class="empty-state">لا توجد مذكرات خصم</div>';return;}
     let h=`<div class="desk-table"><table><thead><tr><th>التاريخ</th><th>الموقع</th><th>المقاول</th><th>الصنف</th><th>الكمية</th><th>التفاصيل</th></tr></thead><tbody>`;
     rows.forEach(r=>{
-      const dAtt=r.attachment_url?`<br>${attachmentLink(r.attachment_url,'📎 مرفق')}`:'';
+      const dAtt=r.attachment_url?`<br><a href="${r.attachment_url}" target="_blank" class="att-link">📎 مرفق</a>`:'';
       h+=`<tr><td>${r.movement_date||''}</td><td>${r.site?.name||''}</td><td>${r.contractor?.name||''}</td><td>${r.item?.name||''}</td><td>${r.quantity}</td><td style="font-size:12px;max-width:260px">${r.note||''}${dAtt}</td></tr>`;
     });
     h+=`</tbody></table></div>`;
@@ -4248,25 +4342,6 @@ function removeAtt(prefix){
   delete _attFiles[prefix];
 }
 
-function attachmentLink(value,label){
-  if(!value)return '';
-  const encoded=encodeURIComponent(String(value)).replace(/'/g,'%27');
-  return `<a href="#" target="_blank" class="att-link" onclick="openAttachment(event,'${encoded}')">${label}</a>`;
-}
-async function openAttachment(event,encodedPath){
-  event?.preventDefault();
-  const path=decodeURIComponent(encodedPath||'');
-  if(!path||path.startsWith('http')){toast('المرفق غير صالح أو تابع لإعداد قديم','err');return;}
-  const win=window.open('about:blank','_blank');if(win)win.opener=null;
-  try{
-    const encoded=path.split('/').map(encodeURIComponent).join('/');
-    const res=await fetch(`${SB}/storage/v1/object/sign/movement-attachments/${encoded}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:600})});
-    const data=await res.json();if(!res.ok)throw new Error(data.message||'تعذر فتح المرفق');
-    const signed=data.signedURL||data.signedUrl||'';if(!signed)throw new Error('لم يرجع رابط المرفق');const signedPath=signed.startsWith('/storage/v1/')?signed:'/storage/v1'+(signed.startsWith('/')?signed:'/'+signed);const url=signed.startsWith('http')?signed:SB+signedPath;
-    if(win)win.location=url;else window.location.href=url;
-  }catch(e){if(win)win.close();toast(e.message||'تعذر فتح المرفق','err');}
-}
-
 async function uploadAttachment(prefix){
   const file = _attFiles[prefix];
   if(!file) return null;
@@ -4274,8 +4349,7 @@ async function uploadAttachment(prefix){
   const now = new Date();
   const folder = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const safeName = file.name.replace(/[^a-zA-Z0-9._\-\u0600-\u06FF]/g,'_');
-  if(!TOKEN||!SITE_ID) throw new Error('يجب تسجيل الدخول لموقع التجربة قبل رفع المرفق');
-  const path = `${SITE_ID}/${folder}/${Date.now()}_${safeName}`;
+  const path = `${folder}/${Date.now()}_${safeName}`;
   
   // Show uploading state
   const prevDiv = document.getElementById(prefix+'-att-preview');
@@ -4284,7 +4358,7 @@ async function uploadAttachment(prefix){
   try{
     const res = await fetch(`${SB}/storage/v1/object/movement-attachments/${path}`,{
       method:'POST',
-      headers:{'apikey':KEY,'Authorization':'Bearer '+TOKEN,'Content-Type':file.type,'x-upsert':'true'},
+      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':file.type,'x-upsert':'true'},
       body: file
     });
     if(!res.ok){
@@ -4297,8 +4371,10 @@ async function uploadAttachment(prefix){
       }
       throw new Error(err);
     }
+    // Get public URL
+    const publicUrl = `${SB}/storage/v1/object/public/movement-attachments/${path}`;
     removeAtt(prefix);
-    return path;
+    return publicUrl;
   }catch(e){
     console.error('Upload failed:',e);
     removeAtt(prefix);
@@ -4761,7 +4837,7 @@ function exportReportPDF(){
 </head>
 <body>
 <div class="header">
-  <h1>🏭 تقرير حركة خزان سماد حلوان</h1>
+  <h1>🏭 تقرير حركة منظومة الشدة المعدنية</h1>
   <p>الفترة: ${from} إلى ${to} &nbsp;|&nbsp; تاريخ الطباعة: ${printDate}</p>
 </div>
 
@@ -4793,7 +4869,7 @@ function exportReportPDF(){
 </table>
 
 <div class="footer">
-  خزان سماد حلوان &nbsp;|&nbsp; تم إنشاء هذا التقرير بتاريخ ${printDate}
+  منظومة الشدة المعدنية &nbsp;|&nbsp; تم إنشاء هذا التقرير بتاريخ ${printDate}
 </div>
 
 <script>window.onload=()=>{window.print();}<\/script>
@@ -4818,7 +4894,7 @@ function shareReportWhatsApp(){
   const printDate = new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
 
   const msg =
-`🏭 *تقرير خزان سماد حلوان*
+`🏭 *تقرير منظومة الشدة المعدنية*
 📅 الفترة: ${from} → ${to}
 📍 الموقع: ${siteName}
 ━━━━━━━━━━━━━━━━━
@@ -5536,7 +5612,7 @@ function shareWhatsappDaftary(){
   });
   const debtLine=bal?`\n⚖️ *الدين الحالي: ${Math.abs(bal.conBal).toLocaleString('ar-EG')}* ${bal.conBal>0?'(دين عليه)':bal.conBal===0?'(متصفي)':'(له فضل)'}`:'' ;
   const whBal=bal?`\n🏭 صافي المخزن بعد المقاولين: ${bal.netWh.toLocaleString('ar-EG')}`:'';
-  const msg=`🏗️ *خزان سماد حلوان*\n*كشف حساب المقاول*\n${'─'.repeat(30)}\n📍 الموقع: *${siteName}*\n👷 المقاول: *${conName}*\n📦 الصنف: *${itemName}*\n📅 ${today}\n${'─'.repeat(30)}\n${lines}${'─'.repeat(30)}${debtLine}${whBal}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
+  const msg=`🏗️ *منظومة الشدة المعدنية*\n*كشف حساب المقاول*\n${'─'.repeat(30)}\n📍 الموقع: *${siteName}*\n👷 المقاول: *${conName}*\n📦 الصنف: *${itemName}*\n📅 ${today}\n${'─'.repeat(30)}\n${lines}${'─'.repeat(30)}${debtLine}${whBal}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
   // على الموبايل استخدام Web Share API (يفتح قائمة المشاركة)
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
     navigator.share({title:`كشف حساب — ${conName}`,text:msg}).catch(()=>{});
@@ -5569,7 +5645,7 @@ function shareWhatsappConRpt(){
       });
     }
   });
-  const msg=`🏗️ *خزان سماد حلوان*\n*تقرير حركات المقاولين*\n${'─'.repeat(30)}\n📍 ${siteTxt}  |  👷 ${conTxt}  |  📦 ${itemTxt}\n${fromD?`📅 من: ${fromD}`:''} ${toD?`إلى: ${toD}`:''}\n🖨️ طُبع: ${today}\n${'─'.repeat(30)}${lines}${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
+  const msg=`🏗️ *منظومة الشدة المعدنية*\n*تقرير حركات المقاولين*\n${'─'.repeat(30)}\n📍 ${siteTxt}  |  👷 ${conTxt}  |  📦 ${itemTxt}\n${fromD?`📅 من: ${fromD}`:''} ${toD?`إلى: ${toD}`:''}\n🖨️ طُبع: ${today}\n${'─'.repeat(30)}${lines}${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
     navigator.share({title:'تقرير المقاولين',text:msg}).catch(()=>{});
   } else {
@@ -5616,7 +5692,7 @@ tr:nth-child(even) td{background:#f8f9fb;}
 </style></head><body>
 <div class="hdr">
   <h1>📒 كشف حساب المقاول — الدفتري</h1>
-  <div class="sub">خزان سماد حلوان — حسن شريف القاضي</div>
+  <div class="sub">منظومة الشدة المعدنية — حسن شريف القاضي</div>
   <div class="meta">
     <span>📍 الموقع: <strong>${siteName}</strong></span>
     <span>👷 المقاول: <strong>${conName}</strong></span>
@@ -5643,7 +5719,7 @@ ${(()=>{
   out+='</tbody></table>';
   return out;
 })()}
-<div class="footer">🖨️ تم الطباعة بتاريخ ${today} — خزان سماد حلوان © حسن القاضي</div>
+<div class="footer">🖨️ تم الطباعة بتاريخ ${today} — منظومة الشدة المعدنية © حسن القاضي</div>
 </body></html>`);
   printWin.document.close();
   setTimeout(()=>{printWin.print();},600);
@@ -5707,7 +5783,7 @@ body{margin:0;padding:14px 18px;background:#fff;color:#000;}
   </div>
 </div>
 ${tablesHtml}
-<div class="footer">خزان سماد حلوان © حسن القاضي — GIECO</div>
+<div class="footer">منظومة الشدة المعدنية © حسن القاضي — GIECO</div>
 </body></html>`);
   printWin.document.close();
   setTimeout(()=>{printWin.print();},700);
@@ -5796,7 +5872,7 @@ tr:not([style]):nth-child(even) td{background:#f4f7fb;}
 <div class="hdr"><h1>${title}</h1></div>
 <div class="meta">${metaText}  |  ${today}</div>
 ${tblHtml}
-<div class="footer">خزان سماد حلوان — حسن القاضي / GIECO</div>
+<div class="footer">منظومة الشدة المعدنية — حسن القاضي / GIECO</div>
 </body></html>`;
 }
 
@@ -6016,7 +6092,7 @@ function buildRealPdfBlob(tableEl, title, metaText){
           }
         },
         // فوتر
-        { text:'خزان سماد حلوان — حسن القاضي / GIECO',
+        { text:'منظومة الشدة المعدنية — حسن القاضي / GIECO',
           alignment:'center', fontSize:8, color:'#999', margin:[0,10,0,0] }
       ],
       styles:{
@@ -6046,7 +6122,7 @@ function downloadDaftaryPdf(){
   const itemName=ITEMS.find(i=>i.id===itemId)?.name||'—';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${siteName}  |  ${conName}  |  ${itemName}  |  ${today}`;
-  const waText=`كشف حساب المقاول\n${meta}\n_خزان سماد حلوان — GIECO_`;
+  const waText=`كشف حساب المقاول\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
   smartShareReport(tbl,`دفتري_${conName}_${itemName}.html`,'كشف حساب المقاول — الدفتري',meta,waText);
 }
 
@@ -6061,7 +6137,7 @@ function downloadConRptPdf(){
   const toD=document.getElementById('con-rpt-to')?.value||'';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${siteName}  |  ${conName}  |  ${fromD?'من: '+fromD:''}  ${toD?'الى: '+toD:''}  |  ${today}`;
-  const waText=`تقرير حركات المقاولين\n${meta}\n_خزان سماد حلوان — GIECO_`;
+  const waText=`تقرير حركات المقاولين\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
   smartShareReport(tbl,`تقرير_مقاولين_${siteName}.html`,'تقرير حركات المقاولين',meta,waText);
 }
 
@@ -6135,7 +6211,7 @@ function downloadLogPdf(){
   if(fromD)parts.push('من: '+fromD);
   if(toD)parts.push('إلى: '+toD);
   const meta=parts.join('  |  ')+'  |  '+today;
-  const waText=`سجل الحركات\n${meta}\n_خزان سماد حلوان — GIECO_`;
+  const waText=`سجل الحركات\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
   smartShareReport(tbl,`سجل_حركات_${siteName}.html`,'سجل الحركات',meta,waText);
 }
 
@@ -6146,7 +6222,7 @@ function downloadConLogPdf(){
   const toD=document.getElementById('mi-log-to')?.value||'';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${fromD?'من: '+fromD:''}  ${toD?'الى: '+toD:''}  |  ${today}`;
-  const waText=`سجل حركات المقاولين\n${meta}\n_خزان سماد حلوان — GIECO_`;
+  const waText=`سجل حركات المقاولين\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
   smartShareReport(tbl,'سجل_حركات_المقاولين.html','سجل حركات المقاولين',meta,waText);
 }
 
@@ -6325,7 +6401,7 @@ function printSiteStock(){
 <div class="hdr"><h1>🏗️ تقرير أصناف الموقع</h1>
 <div class="meta"><span>📍 ${siteName}</span>${fromD?`<span>من: ${fromD}</span>`:''}${toD?`<span>إلى: ${toD}</span>`:''}<span>📅 طُبع: ${today}</span></div></div>
 ${tableHtml}
-<div class="footer">خزان سماد حلوان © حسن القاضي — GIECO</div>
+<div class="footer">منظومة الشدة المعدنية © حسن القاضي — GIECO</div>
 </body></html>`);
   printWin.document.close();
   setTimeout(()=>{printWin.print();},700);
@@ -6341,7 +6417,7 @@ function downloadSiteStockPdf(){
   const toD=document.getElementById('ss-rpt-to')?.value||'';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${siteName}  |  ${fromD?'من: '+fromD:''}  ${toD?'الى: '+toD:''}  |  ${today}`;
-  const waText=`أصناف الموقع\n${meta}\n_خزان سماد حلوان — GIECO_`;
+  const waText=`أصناف الموقع\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
   smartShareReport(tbl,`أصناف_${siteName}.html`,'أصناف الموقع',meta,waText);
 }
 
@@ -6607,7 +6683,7 @@ function printInvDashboard(){
   <h1>📈 داشبورد المخزون التفصيلي</h1>
   <p style="font-size:11px;color:#555">🗓️ ${today}</p>
   ${tableEl.innerHTML}
-  <div class="footer">خزان سماد حلوان — GIECO</div>
+  <div class="footer">منظومة الشدة المعدنية — GIECO</div>
   </body></html>`);
   w.document.close();
   setTimeout(()=>w.print(),400);
@@ -6880,7 +6956,7 @@ function exportDailyReportPDF(){
   <h1>📋 التقرير اليومي — ${dateVal}</h1>
   <p style="font-size:12px;color:#555">📍 الموقع: ${siteName} | 🖨️ تاريخ الطباعة: ${today}</p>
   ${wrap.innerHTML}
-  <div class="footer">خزان سماد حلوان — GIECO</div>
+  <div class="footer">منظومة الشدة المعدنية — GIECO</div>
   </body></html>`);
   w.document.close();
   setTimeout(()=>{w.print();},400);
@@ -6902,7 +6978,7 @@ function shareDailyReportWA(){
   Object.values(iMap).forEach((it,i) => {
     lines += `\n${i+1}. ${it.name} ${it.unit}: *${it.qty.toLocaleString('ar-EG')}*`;
   });
-  const msg = `📋 *التقرير اليومي — خزان سماد حلوان*\n📅 التاريخ: ${dateVal}\n📍 الموقع: ${siteName}\n🖨️ ${today}\n${'─'.repeat(30)}${lines}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
+  const msg = `📋 *التقرير اليومي — منظومة الشدة المعدنية*\n📅 التاريخ: ${dateVal}\n📍 الموقع: ${siteName}\n🖨️ ${today}\n${'─'.repeat(30)}${lines}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
     navigator.share({title:'التقرير اليومي',text:msg}).catch(()=>{});
   } else {
@@ -7005,7 +7081,7 @@ function _pgBody(d){
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const cardsH=d.cards.length?`<div class="cards">${d.cards.map(c=>`<div class="c"><div class="l">${esc(c.l)}</div><div class="v">${esc(c.v)}</div>${c.u?`<div class="u">${esc(c.u)}</div>`:''}</div>`).join('')}</div>`:'';
   const tabH=d.tables.map(t=>`${t.cap?`<div class="st">${esc(t.cap)}</div>`:''}<table>${t.head.some(h=>h)?`<thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
-  return `<div class="h"><h1>${esc(d.title)}</h1><p>خزان سماد حلوان — ${esc(today)}${who?' — '+esc(who):''}</p></div>${cardsH}${tabH}<div class="f">خزان سماد حلوان | ${esc(APP_VER)}</div>`;
+  return `<div class="h"><h1>${esc(d.title)}</h1><p>منظومة الشدة المعدنية — ${esc(today)}${who?' — '+esc(who):''}</p></div>${cardsH}${tabH}<div class="f">منظومة الشدة المعدنية | ${esc(APP_VER)}</div>`;
 }
 // ── مولّد PDF محلي: يرسم الجداول على canvas ويضمّها كصور JPEG داخل ملف PDF (بدون أي مكتبة خارجية) ──
 async function _pgPdfBlob(d,appVer){
@@ -7030,7 +7106,7 @@ async function _pgPdfBlob(d,appVer){
   newPage();
   // العنوان
   setF('900',44);ctx.fillStyle='#1a1a2e';ctx.textAlign='center';ctx.fillText(d.title,W/2,y+26);y+=58;
-  setF('400',22);ctx.fillStyle='#555';ctx.fillText('خزان سماد حلوان — '+date,W/2,y+12);y+=34;
+  setF('400',22);ctx.fillStyle='#555';ctx.fillText('منظومة الشدة المعدنية — '+date,W/2,y+12);y+=34;
   ctx.fillStyle='#1a1a2e';ctx.fillRect(M,y,W-2*M,4);y+=24;
   // المربعات
   if(d.cards.length){
@@ -7085,7 +7161,7 @@ async function _pgPdfBlob(d,appVer){
   }
   // تذييل + ترقيم
   pages.forEach((c,i)=>{const g=c.getContext('2d');g.direction='rtl';g.textBaseline='middle';g.textAlign='center';
-    g.font='400 18px '+FONT;g.fillStyle='#999';g.fillText('خزان سماد حلوان | '+(appVer||'')+' | صفحة '+(i+1)+' / '+pages.length,W/2,H-30);});
+    g.font='400 18px '+FONT;g.fillStyle='#999';g.fillText('منظومة الشدة المعدنية | '+(appVer||'')+' | صفحة '+(i+1)+' / '+pages.length,W/2,H-30);});
   // JPEG → PDF
   const jpgs=[];
   for(const c of pages){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));jpgs.push(new Uint8Array(await b.arrayBuffer()));}
