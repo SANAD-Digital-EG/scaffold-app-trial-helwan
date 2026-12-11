@@ -1,8 +1,9 @@
-// Service Worker — منظومة الشدة المعدنية v13.0
-const CACHE = 'scaffold-v13.0';
+// Service Worker — خزان سماد حلوان v13.1
+const CACHE = 'scaffold-helwan-trial-v13.1-brand-refresh';
 const ASSETS = [
   './',
   './index.html',
+  './icon.svg',
   'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap'
 ];
 
@@ -42,6 +43,12 @@ self.addEventListener('fetch', e => {
         headers: {'Content-Type': 'application/json'}
       }))
     );
+    return;
+  }
+
+  // Trial endpoint/key are public config but must not be served from stale cache.
+  if (url.pathname.endsWith('/trial-config.js')) {
+    e.respondWith(fetch(e.request, {cache:'no-store'}));
     return;
   }
 

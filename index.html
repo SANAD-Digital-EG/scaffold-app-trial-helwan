@@ -3,40 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>منظومة الشدة المعدنية v13 — حسن القاضي</title>
+<title>خزان سماد حلوان — حازم أمين</title>
 <!-- PWA -->
-<meta name="application-name" content="منظومة الشدة">
-<meta name="description" content="منظومة إدارة الشدة المعدنية والسقالات — حسن شريف القاضي">
-<meta name="theme-color" content="#0d1b2a">
+<meta name="application-name" content="خزان سماد حلوان">
+<meta name="description" content="منظومة إدارة خزان سماد حلوان — حازم أمين">
+<meta name="theme-color" content="#101b25">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="الشدة المعدنية">
+<meta name="apple-mobile-web-app-title" content="خزان حلوان">
 <link rel="manifest" href="manifest.json">
 <!-- iOS icons (inline SVG data URIs) -->
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="any" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
 /* ══════════════ THEME TOKENS ══════════════ */
 :root,[data-theme="dark"]{
-  --navy:#0d1b2a;--navy2:#1a2d42;--navy3:#243550;--navy4:#2e3f60;
-  --amber:#f0a500;--amber2:#ffc53d;--amber3:#ffda85;
-  --rust:#e05c2a;--green:#27ae60;--green2:#2ecc71;
+  --navy:#101b25;--navy2:#1a2932;--navy3:#243740;--navy4:#30454c;
+  --amber:#e5b466;--amber2:#f2cb81;--amber3:#f8dda8;
+  --rust:#cd7950;--green:#4b9a78;--green2:#65b68e;
   --red:#c0392b;--red2:#e74c3c;--blue:#2980b9;--blue2:#3498db;
   --purple:#8e44ad;--teal:#16a085;
-  --text:#e8edf5;--text2:#8fa5c0;--text3:#5a7a9a;
-  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.15);
-  --card:rgba(26,45,66,.8);--card2:rgba(13,27,42,.9);
+  --text:#edf1ef;--text2:#a3b1b6;--text3:#70838d;
+  --border:rgba(229,239,236,.085);--border2:rgba(229,239,236,.16);
+  --card:rgba(26,41,50,.86);--card2:rgba(16,27,37,.94);
   --glass:rgba(255,255,255,.04);
   --radius:12px;--radius2:8px;
   --shadow:0 8px 32px rgba(0,0,0,.4);
   --shadow2:0 2px 12px rgba(0,0,0,.3);
   --accent:var(--amber);--accent2:var(--amber2);
-  --bg-grad:linear-gradient(135deg,#0a1628 0%,#0d1b2a 40%,#0f2235 70%,#0a1628 100%);
-  --top-bg:rgba(10,22,40,.95);--top-border:rgba(240,165,0,.2);
-  --sidebar-bg:rgba(13,27,42,.95);--sidebar-border:rgba(240,165,0,.15);
-  --grid-color:rgba(240,165,0,.03);--radial1:rgba(240,165,0,.06);--radial2:rgba(224,92,42,.05);
+  --bg-grad:linear-gradient(135deg,#0d1720 0%,#101b25 48%,#172630 100%);
+  --top-bg:rgba(13,23,32,.96);--top-border:rgba(229,180,102,.2);
+  --sidebar-bg:rgba(16,27,37,.96);--sidebar-border:rgba(229,180,102,.13);
+  --grid-color:rgba(229,180,102,.025);--radial1:rgba(229,180,102,.07);--radial2:rgba(75,154,120,.055);
 }
 [data-theme="light"]{
   --navy:#f0f4f8;--navy2:#e1eaf3;--navy3:#d0dce9;--navy4:#bccbdb;
@@ -57,40 +57,40 @@
   --grid-color:rgba(196,120,0,.04);--radial1:rgba(196,120,0,.07);--radial2:rgba(192,64,10,.05);
 }
 [data-theme="red"]{
-  --navy:#1f0a0a;--navy2:#2d1010;--navy3:#3d1515;--navy4:#4f1a1a;
-  --amber:#ff6b4a;--amber2:#ff8c70;--amber3:#ffb0a0;
-  --rust:#ff3d00;--green:#27ae60;--green2:#2ecc71;
-  --red:#ff1a1a;--red2:#ff4444;--blue:#2980b9;--blue2:#3498db;
-  --purple:#c0392b;--teal:#e74c3c;
-  --text:#f5e8e8;--text2:#c09090;--text3:#8a5a5a;
-  --border:rgba(255,80,80,.1);--border2:rgba(255,80,80,.2);
-  --card:rgba(45,16,16,.8);--card2:rgba(31,10,10,.9);
-  --glass:rgba(255,80,80,.04);
+  --navy:#252a30;--navy2:#303940;--navy3:#3b454d;--navy4:#4b565e;
+  --amber:#e6a65e;--amber2:#f0bd78;--amber3:#f6d39f;
+  --rust:#d9794f;--green:#4a9d73;--green2:#61b889;
+  --red:#d45f57;--red2:#e47d72;--blue:#5b91b2;--blue2:#77abc9;
+  --purple:#9b7cab;--teal:#5caaa0;
+  --text:#edf0ef;--text2:#aab6ba;--text3:#78878d;
+  --border:rgba(225,235,235,.09);--border2:rgba(225,235,235,.17);
+  --card:rgba(48,57,64,.88);--card2:rgba(37,42,48,.94);
+  --glass:rgba(235,242,240,.045);
   --radius:12px;--radius2:8px;
   --shadow:0 8px 32px rgba(0,0,0,.5);--shadow2:0 2px 12px rgba(0,0,0,.35);
-  --accent:#ff6b4a;--accent2:#ff8c70;
-  --bg-grad:linear-gradient(135deg,#180808 0%,#1f0a0a 40%,#280d0d 70%,#180808 100%);
-  --top-bg:rgba(16,6,6,.95);--top-border:rgba(255,80,80,.25);
-  --sidebar-bg:rgba(20,8,8,.95);--sidebar-border:rgba(255,80,80,.18);
-  --grid-color:rgba(255,80,80,.03);--radial1:rgba(255,80,80,.07);--radial2:rgba(255,60,0,.05);
+  --accent:#e6a65e;--accent2:#f0bd78;
+  --bg-grad:linear-gradient(135deg,#1c2227 0%,#252a30 45%,#303940 100%);
+  --top-bg:rgba(28,34,39,.96);--top-border:rgba(230,166,94,.22);
+  --sidebar-bg:rgba(34,40,45,.97);--sidebar-border:rgba(230,166,94,.14);
+  --grid-color:rgba(230,166,94,.025);--radial1:rgba(230,166,94,.07);--radial2:rgba(91,145,178,.05);
 }
 [data-theme="green"]{
-  --navy:#081f10;--navy2:#0f2d18;--navy3:#153d20;--navy4:#1a4f28;
-  --amber:#3dff8c;--amber2:#60ff9a;--amber3:#90ffb8;
-  --rust:#00cc44;--green:#22ff66;--green2:#44ffaa;
-  --red:#c0392b;--red2:#e74c3c;--blue:#2980b9;--blue2:#3498db;
-  --purple:#27ae60;--teal:#1abc9c;
-  --text:#e8f5ec;--text2:#80c090;--text3:#508a60;
-  --border:rgba(50,200,80,.1);--border2:rgba(50,200,80,.2);
-  --card:rgba(15,45,24,.8);--card2:rgba(8,31,16,.9);
-  --glass:rgba(50,200,80,.04);
+  --navy:#e9e4d8;--navy2:#f4f0e6;--navy3:#dbd4c4;--navy4:#c9bfa9;
+  --amber:#566b51;--amber2:#6d815e;--amber3:#82916f;
+  --rust:#a96e46;--green:#387354;--green2:#4c8b68;
+  --red:#a94c43;--red2:#c06055;--blue:#467c98;--blue2:#5a91aa;
+  --purple:#786489;--teal:#397a70;
+  --text:#28332d;--text2:#526257;--text3:#768175;
+  --border:rgba(45,58,47,.12);--border2:rgba(45,58,47,.22);
+  --card:rgba(249,247,239,.9);--card2:rgba(239,234,221,.94);
+  --glass:rgba(45,58,47,.035);
   --radius:12px;--radius2:8px;
   --shadow:0 8px 32px rgba(0,0,0,.5);--shadow2:0 2px 12px rgba(0,0,0,.35);
-  --accent:#3dff8c;--accent2:#60ff9a;
-  --bg-grad:linear-gradient(135deg,#060f08 0%,#081f10 40%,#0a2812 70%,#060f08 100%);
-  --top-bg:rgba(5,14,8,.95);--top-border:rgba(50,200,80,.25);
-  --sidebar-bg:rgba(7,18,10,.95);--sidebar-border:rgba(50,200,80,.18);
-  --grid-color:rgba(50,200,80,.03);--radial1:rgba(50,200,80,.07);--radial2:rgba(0,180,60,.05);
+  --accent:#566b51;--accent2:#6d815e;
+  --bg-grad:linear-gradient(135deg,#e0dacb 0%,#eee9dd 48%,#f4f0e6 100%);
+  --top-bg:rgba(244,240,230,.96);--top-border:rgba(86,107,81,.2);
+  --sidebar-bg:rgba(239,234,221,.97);--sidebar-border:rgba(86,107,81,.16);
+  --grid-color:rgba(86,107,81,.035);--radial1:rgba(198,182,139,.14);--radial2:rgba(86,107,81,.06);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{font-size:112%;}body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--text);direction:rtl;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
@@ -189,10 +189,10 @@ html{font-size:112%;}body{font-family:'Cairo',sans-serif;background:var(--navy);
 }
 .theme-btn:hover{transform:scale(1.2);}
 .theme-btn.active{border-color:var(--text);box-shadow:0 0 0 2px rgba(255,255,255,.2);}
-.theme-btn[data-t="dark"]{background:linear-gradient(135deg,#0d1b2a,#2e3f60);}
+.theme-btn[data-t="dark"]{background:linear-gradient(135deg,#101b25,#4b9a78);}
 .theme-btn[data-t="light"]{background:linear-gradient(135deg,#ddeaf7,#bccbdb);}
-.theme-btn[data-t="red"]{background:linear-gradient(135deg,#1f0a0a,#4f1a1a);}
-.theme-btn[data-t="green"]{background:linear-gradient(135deg,#081f10,#1a4f28);}
+.theme-btn[data-t="red"]{background:linear-gradient(135deg,#252a30,#bf7440);}
+.theme-btn[data-t="green"]{background:linear-gradient(135deg,#26372e,#c6b68b);}
 .topbar-user{display:flex;align-items:center;gap:10px;}
 .user-name{font-size:13px;color:var(--text2);}
 .role-badge{
@@ -818,25 +818,55 @@ tr:hover td{background:rgba(255,255,255,.02);}
 #fab-tools button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,165,0,.6);background:rgba(15,23,42,.92);font-size:22px;cursor:pointer;box-shadow:0 0 16px rgba(240,165,0,.75);transition:transform .15s,box-shadow .15s;}
 #fab-tools button:hover{transform:scale(1.1);box-shadow:0 0 26px rgba(240,165,0,1);}
 @media(min-width:900px){#fab-tools{bottom:22px;}}
+/* ═══════════════ HELWAN BRAND REFRESH ═══════════════ */
+.brand-mark{width:52px;height:52px;display:block;color:var(--amber);filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));}
+.login-logo .brand-mark{width:74px;height:74px;margin:0 auto 14px;padding:11px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));border:1px solid var(--border2);}
+.topbar-logo .brand-mark{width:38px;height:38px;}
+.splash-icon .brand-mark{width:88px;height:88px;color:#f2b85f;}
+.login-box{background:linear-gradient(155deg,rgba(25,39,50,.97),rgba(12,22,30,.98));border-color:rgba(226,171,92,.32);border-radius:26px;box-shadow:0 26px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);}
+.login-box::before{height:4px;background:linear-gradient(90deg,transparent,#82b6a1,#e1b466,transparent);}
+.login-logo h1{color:#f2c477;letter-spacing:0;}
+.login-btn{background:linear-gradient(135deg,#e5b05c,#bd7845);color:#19232a;box-shadow:0 8px 24px rgba(189,120,69,.2);}
+.login-btn:hover{box-shadow:0 10px 28px rgba(189,120,69,.32);}
+#topbar{box-shadow:0 8px 30px rgba(0,0,0,.2);border-bottom-color:var(--border2);}
+#sidebar{box-shadow:inset -1px 0 rgba(255,255,255,.025);}
+.nav-item{transition:background .18s,color .18s,transform .18s,border-color .18s;}
+.nav-item:hover{transform:translateX(-2px);}
+.nav-item.active{background:linear-gradient(90deg,rgba(226,171,92,.04),rgba(226,171,92,.16));}
+.card{box-shadow:var(--shadow2);transition:transform .18s,border-color .18s,box-shadow .18s;}
+.card:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.card-header{background:linear-gradient(90deg,transparent,var(--glass));}
+input,select,textarea{accent-color:var(--amber);}
+button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 @media print{#fab-tools{display:none!important;}}
 @media(prefers-reduced-motion:reduce){.nav-item.active .ico,.mob-nav-btn.active .ico{animation:none;}}
 </style>
 </head>
 <body>
 
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <symbol id="helwan-mark" viewBox="0 0 64 64">
+    <defs><linearGradient id="tank-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3cf8e"/><stop offset="1" stop-color="#c98049"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="30" fill="currentColor" opacity=".12"/>
+    <path d="M18 23c0-5 6-9 14-9s14 4 14 9v22c0 4-6 7-14 7s-14-3-14-7V23Z" fill="url(#tank-metal)" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M18 23c0 5 6 8 14 8s14-3 14-8M18 34c0 5 6 8 14 8s14-3 14-8" fill="none" stroke="#26353a" stroke-opacity=".7" stroke-width="2.2"/>
+    <path d="M23 51v5m18-5v5M20 56h24M32 14V8m0 0h8m-8 0v4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <circle cx="42" cy="8" r="3" fill="#7fb6a1" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+</svg>
 <div class="scaffold-bg"><div class="scaffold-pattern"></div></div>
 
 <!-- ══════════ LOGIN ══════════ -->
 <div id="login-screen">
   <div class="login-box">
     <div class="login-logo">
-      <span class="icon">🏗️</span>
-      <h1>منظومة الشدة المعدنية</h1>
-      <p>حسن شريف القاضي</p>
+      <svg class="brand-mark" aria-hidden="true"><use href="#helwan-mark"/></svg>
+      <h1>خزان سماد حلوان</h1>
+      <p>حازم أمين</p>
     </div>
     <div class="login-field">
-      <label>اسم المستخدم</label>
-      <input type="text" id="li-user" placeholder="hassan" autocomplete="username">
+      <label>البريد الإلكتروني</label>
+      <input type="text" id="li-user" placeholder="name@example.com" autocomplete="username">
     </div>
     <div class="login-field">
       <label>كلمة السر</label>
@@ -847,15 +877,15 @@ tr:hover td{background:rgba(255,255,255,.02);}
     </div>
     <button class="login-btn" onclick="doLogin()">دخول إلى المنظومة</button>
     <div class="login-err" id="li-err"></div>
-    <div class="login-footer">منظومة إدارة الشدة المعدنية والسقالات &nbsp;|&nbsp; <span style="color:var(--amber)">v13.0</span></div>
+    <div class="login-footer">إدارة المخزون والحركات &nbsp;|&nbsp; <span style="color:var(--amber)">v13.1</span></div>
   </div>
 </div>
 
 <!-- ══════════ SPLASH ══════════ -->
 <div id="splash">
-  <div class="splash-icon">🏗️</div>
-  <div class="splash-title">منظومة الشدة المعدنية</div>
-  <div class="splash-sub">حسن شريف القاضي</div>
+  <div class="splash-icon"><svg class="brand-mark" aria-hidden="true"><use href="#helwan-mark"/></svg></div>
+  <div class="splash-title">خزان سماد حلوان</div>
+  <div class="splash-sub">حازم أمين</div>
   <div class="splash-ver" id="splash-ver-txt">الإصدار ...</div>
   <div class="splash-bar-wrap"><div class="splash-bar" id="splash-bar"></div></div>
   <div class="splash-info" id="splash-info">جارِ التحميل...</div>
@@ -866,8 +896,8 @@ tr:hover td{background:rgba(255,255,255,.02);}
   <!-- Topbar -->
   <div id="topbar">
     <div class="topbar-logo">
-      <span class="ico">🏗️</span>
-      <div><h1>منظومة الشدة المعدنية</h1><span id="site-label">حسن شريف القاضي</span></div>
+      <svg class="brand-mark" aria-hidden="true"><use href="#helwan-mark"/></svg>
+      <div><h1>خزان سماد حلوان</h1><span id="site-label">حازم أمين</span></div>
     </div>
     <div class="topbar-info">
       <div class="tb-info-item">
@@ -887,10 +917,10 @@ tr:hover td{background:rgba(255,255,255,.02);}
       </div>
       <div class="tb-info-sep"></div>
       <div class="theme-switcher">
-        <button class="theme-btn active" data-t="dark" onclick="setTheme('dark')" title="داكن"></button>
+        <button class="theme-btn active" data-t="dark" onclick="setTheme('dark')" title="ليلي"></button>
         <button class="theme-btn" data-t="light" onclick="setTheme('light')" title="فاتح"></button>
-        <button class="theme-btn" data-t="red" onclick="setTheme('red')" title="أحمر"></button>
-        <button class="theme-btn" data-t="green" onclick="setTheme('green')" title="أخضر"></button>
+        <button class="theme-btn" data-t="red" onclick="setTheme('red')" title="معدني"></button>
+        <button class="theme-btn" data-t="green" onclick="setTheme('green')" title="رملي"></button>
       </div>
     </div>
     <div class="topbar-user">
@@ -919,10 +949,10 @@ tr:hover td{background:rgba(255,255,255,.02);}
       </div>
     </div>
     <div class="mob-theme-row">
-      <button class="theme-btn" data-t="dark" onclick="setTheme('dark')" title="داكن"></button>
+      <button class="theme-btn" data-t="dark" onclick="setTheme('dark')" title="ليلي"></button>
       <button class="theme-btn" data-t="light" onclick="setTheme('light')" title="فاتح"></button>
-      <button class="theme-btn" data-t="red" onclick="setTheme('red')" title="أحمر"></button>
-      <button class="theme-btn" data-t="green" onclick="setTheme('green')" title="أخضر"></button>
+      <button class="theme-btn" data-t="red" onclick="setTheme('red')" title="معدني"></button>
+      <button class="theme-btn" data-t="green" onclick="setTheme('green')" title="رملي"></button>
     </div>
   </div>
 
@@ -1518,8 +1548,6 @@ tr:hover td{background:rgba(255,255,255,.02);}
             <div class="fg"><label>اسم الموقع</label><input type="text" id="s-name" placeholder="اسم الموقع"></div>
             <div class="fg"><label>اسم المشرف</label><input type="text" id="s-sup-name" placeholder="اسم المشرف"></div>
             <div class="fg"><label>رقم واتساب المشرف</label><input type="text" id="s-sup-phone" placeholder="01xxxxxxxxx"></div>
-            <div class="fg"><label>إيميل المشرف</label><input type="email" id="s-sup-email" placeholder="email@app.com"></div>
-            <div class="fg"><label>كلمة سر المشرف</label><input type="text" id="s-sup-pass" placeholder="كلمة السر" autocomplete="off"></div>
             <div class="fg">
               <label>رابط Google Maps</label>
               <input type="text" id="s-maps" placeholder="https://maps.google.com/..." oninput="extractCoords()">
@@ -1930,7 +1958,7 @@ tr:hover td{background:rgba(255,255,255,.02);}
   <!-- Footer -->
   <div id="app-footer">
     <div class="footer-copy">
-      فكرة وإشراف: <strong>حسن القاضي</strong> &nbsp;|&nbsp; تنفيذ: <strong>سند الرقمية</strong>
+      إشراف: <strong>حازم أمين</strong> &nbsp;|&nbsp; تنفيذ: <strong>سند الرقمية</strong>
     </div>
     <a class="footer-wa" href="https://wa.me/+201055114026" target="_blank">
       <span>💬</span> سند الرقمية
@@ -1941,11 +1969,13 @@ tr:hover td{background:rgba(255,255,255,.02);}
 <!-- TOAST -->
 <div id="toast"></div>
 
+<script src="./trial-config.js"></script>
 <script>
 // ══════════════ CONFIG ══════════════
-const SB = 'https://fosjfchemcugdjiziazc.supabase.co';
-const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvc2pmY2hlbWN1Z2RqaXppYXpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk5NjgsImV4cCI6MjExMjE2NTk2OH0.i6NRfBN8qk_3SS2lc7gHXrXYTzs22G0NPj6GfC7HqrY';
-const APP_VER = 'v13.0';
+const TRIAL_CONFIG = window.SCAFFOLD_TRIAL_CONFIG || {};
+const SB = String(TRIAL_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
+const KEY = String(TRIAL_CONFIG.publishableKey || '');
+const APP_VER = 'v13.1';
 async function forceUpdate(){
   const btn=document.getElementById('update-btn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
@@ -1966,10 +1996,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       else el.textContent=APP_VER;
     }
   });
-  document.title=`منظومة الشدة المعدنية — ${APP_VER}`;
+  document.title=`خزان سماد حلوان — ${APP_VER}`;
 });
 
-let TOKEN=null, UID=null, ROLE='admin', SITE_ID=null;
+let TOKEN=null, REFRESH_TOKEN=null, SESSION_EXPIRES=0, UID=null, ROLE='supervisor', SITE_ID=null;
 let SITES=[], ITEMS=[], CONS=[];
 
 // ══════════════ THEME ══════════════
@@ -1981,8 +2011,8 @@ function setTheme(t){
   });
   // update theme-color meta for browser chrome
   const meta=document.querySelector('meta[name="theme-color"]');
-  const colors={dark:'#0d1b2a',light:'#eaf2fb',red:'#1f0a0a',green:'#081f10'};
-  if(meta) meta.content=colors[t]||'#0d1b2a';
+  const colors={dark:'#101b25',light:'#f2f4f1',red:'#252a30',green:'#26372e'};
+  if(meta) meta.content=colors[t]||'#101b25';
 }
 (function initTheme(){
   const saved=localStorage.getItem('sc_theme')||'dark';
@@ -2036,8 +2066,13 @@ function runSplash(onDone){
 }
 
 // ══════════════ HTTP ══════════════
+// Treat database values as text whenever they are inserted into HTML.
+function escapeHtml(value){
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 async function api(method,path,body){
-  const h={'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal','Authorization':'Bearer '+KEY};
+  if(!SB||!KEY) throw new Error('أكمل إعداد رابط ومفتاح Supabase في trial-config.js');
+  const h={'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal','Authorization':'Bearer '+(TOKEN||KEY)};
   const r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
   if(!r.ok){const e=await r.text();throw new Error(e);}
   const t=await r.text();return t?JSON.parse(t):[];
@@ -2114,110 +2149,88 @@ const POST=(p,b)=>api('POST',p,b);
 const PATCH=(p,b)=>api('PATCH',p,b);
 const DEL=p=>api('DELETE',p);
 
-// ══════════════ AUTH (independent - no Supabase Auth) ══════════════
-// Simple hash for password storage check (SHA-256 via subtle crypto)
-// ══════════════ SECURITY HELPERS ══════════════
-const MAX_ATTEMPTS=5, LOCK_MS=15*60*1000;
-function _lockKey(email){return 'sc_lock_'+btoa(email).slice(0,16);}
-function checkLock(email){
-  try{
-    const d=JSON.parse(localStorage.getItem(_lockKey(email))||'null');
-    if(!d)return null;
-    if(Date.now()>d.until){localStorage.removeItem(_lockKey(email));return null;}
-    return Math.ceil((d.until-Date.now())/60000);
-  }catch(e){return null;}
+// ══════════════ Supabase Auth ══════════════
+async function authRequest(path, method='POST', body=null, accessToken=null){
+  if(!SB||!KEY) throw new Error('أكمل إعداد trial-config.js أولاً');
+  const headers={'apikey':KEY,'Content-Type':'application/json'};
+  if(accessToken) headers.Authorization='Bearer '+accessToken;
+  const res=await fetch(SB+path,{method,headers,body:body?JSON.stringify(body):undefined});
+  const text=await res.text(); let data={};
+  try{data=text?JSON.parse(text):{};}catch(_){data={message:text};}
+  if(!res.ok) throw new Error(data.msg||data.message||data.error_description||'تعذر تسجيل الدخول');
+  return data;
 }
-function recordFail(email){
-  try{
-    const k=_lockKey(email);
-    const d=JSON.parse(localStorage.getItem(k)||'{"count":0,"until":0}');
-    d.count=(d.count||0)+1;
-    if(d.count>=MAX_ATTEMPTS) d.until=Date.now()+LOCK_MS;
-    localStorage.setItem(k,JSON.stringify(d));
-    return MAX_ATTEMPTS-d.count;
-  }catch(e){return 0;}
+function persistAuth(data){
+  TOKEN=data.access_token||TOKEN;
+  REFRESH_TOKEN=data.refresh_token||REFRESH_TOKEN;
+  SESSION_EXPIRES=Number(data.expires_at||((Date.now()/1000)+(data.expires_in||3600)));
+  if(data.user?.id) UID=data.user.id;
+  localStorage.setItem('sc_auth_session',JSON.stringify({access_token:TOKEN,refresh_token:REFRESH_TOKEN,expires_at:SESSION_EXPIRES,uid:UID}));
 }
-function clearFail(email){
-  try{localStorage.removeItem(_lockKey(email));}catch(e){}
+function clearAuth(){
+  TOKEN=null;REFRESH_TOKEN=null;SESSION_EXPIRES=0;UID=null;ROLE='supervisor';SITE_ID=null;
+  localStorage.removeItem('sc_auth_session');localStorage.removeItem('sc_session');
 }
-function getFingerprint(){
-  return btoa([navigator.language,screen.colorDepth,screen.width+'x'+screen.height,Intl.DateTimeFormat().resolvedOptions().timeZone].join('|')).slice(0,32);
+async function checkTrialStatus(){
+  if(!SB||!KEY) throw new Error('أكمل إعداد trial-config.js أولاً');
+  const res=await fetch(SB+'/rest/v1/trial_settings?select=expires_at&singleton=eq.true',{headers:{apikey:KEY,Authorization:'Bearer '+(TOKEN||KEY)}});
+  if(!res.ok) throw new Error('قاعدة التجربة لم تُجهز بعد. اتبع خطوات SUPABASE-SETUP.md');
+  const rows=await res.json();
+  if(!rows?.length) throw new Error('إعداد التجربة غير موجود. نفّذ ملف SUPABASE-SETUP.sql');
+  if(Date.now()>=Date.parse(rows[0].expires_at)) throw new Error('انتهت مدة التجربة المحددة لهذا الموقع');
 }
-
-async function hashPass(pass){
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+async function loadAuthProfile(userId){
+  const rows=await api('GET',`/rest/v1/user_profiles?id=eq.${encodeURIComponent(userId)}&select=id,full_name,email,role,site_id`);
+  if(!rows?.length) throw new Error('حسابك غير مضاف للموقع التجريبي. اطلب من المسؤول تفعيله.');
+  return rows[0];
 }
-
 async function doLogin(){
-  const raw=document.getElementById('li-user').value.trim();
+  const email=document.getElementById('li-user').value.trim().toLowerCase();
   const pass=document.getElementById('li-pass').value;
-  if(!raw||!pass){showLoginErr('أدخل اسم المستخدم وكلمة السر');return;}
-  const email=raw.includes('@')?raw:raw+'@app.com';
-  // Check lockout
-  const locked=checkLock(email);
-  if(locked){showLoginErr(`الحساب مقفل مؤقتاً — حاول بعد ${locked} دقيقة`);return;}
+  if(!email||!pass){showLoginErr('أدخل البريد الإلكتروني وكلمة السر');return;}
+  if(!email.includes('@')){showLoginErr('اكتب البريد الإلكتروني كاملًا');return;}
   try{
-    const h={'apikey':KEY,'Content-Type':'application/json','Authorization':'Bearer '+KEY};
-    const r=await fetch(SB+`/rest/v1/user_profiles?email=eq.${encodeURIComponent(email)}&select=*`,{headers:h});
-    const users=await r.json();
-    if(!users||!users.length){recordFail(email);throw new Error('بيانات الدخول غير صحيحة');}
-    const u=users[0];
-    const hashed=await hashPass(pass);
-    if(u.password_hash!==hashed){
-      const rem=recordFail(email);
-      if(rem<=0) throw new Error('تم قفل الحساب 15 دقيقة بسبب كثرة المحاولات');
-      throw new Error(`بيانات الدخول غير صحيحة — تبقى ${rem} محاولة`);
-    }
+    await checkTrialStatus();
+    const auth=await authRequest('/auth/v1/token?grant_type=password','POST',{email,password:pass});
+    persistAuth(auth);
+    if(!UID) throw new Error('لم يرجع Supabase هوية الحساب');
+    const profile=await loadAuthProfile(UID);
     clearFail(email);
-    UID=u.id;ROLE=u.role||'supervisor';SITE_ID=u.site_id||null;
-    const fp=getFingerprint();
-    const session={uid:u.id,role:u.role,site_id:u.site_id,name:u.full_name,email:u.email,exp:Date.now()+8*3600000,fp};
-    localStorage.setItem('sc_session',JSON.stringify(session));
-    await boot(u);
+    await boot(profile);
   }catch(e){
-    showLoginErr(e.message);
+    clearAuth();
+    showLoginErr(e.message||'بيانات الدخول غير صحيحة');
   }
 }
-
 function showLoginErr(msg){
-  const el=document.getElementById('li-err');
-  el.textContent=msg;el.style.display='block';
+  const el=document.getElementById('li-err');el.textContent=msg;el.style.display='block';
 }
-
 document.getElementById('li-pass').onkeydown=e=>{if(e.key==='Enter')doLogin();};
-
-function doLogout(){
-  UID=null;ROLE='admin';SITE_ID=null;TOKEN=null;
-  localStorage.removeItem('sc_session');
-  sessionStorage.clear();
-  document.getElementById('app').style.display='none';
-  document.getElementById('login-screen').style.display='flex';
-  document.getElementById('li-err').style.display='none';
-  document.getElementById('li-user').value='';
-  document.getElementById('li-pass').value='';
+async function doLogout(){
+  try{if(TOKEN)await authRequest('/auth/v1/logout','POST',null,TOKEN);}catch(_){}
+  clearAuth();sessionStorage.clear();
+  document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';
+  document.getElementById('li-err').style.display='none';document.getElementById('li-user').value='';document.getElementById('li-pass').value='';
 }
-
 async function checkSession(){
-  document.getElementById('login-screen').style.display='none';
-  try{
-    const s=JSON.parse(localStorage.getItem('sc_session')||'null');
-    if(s&&s.exp>Date.now()){
-      // fingerprint check (soft — doesn't block but refreshes)
-      const fp=getFingerprint();
-      if(s.fp&&s.fp!==fp){
-        // different device/browser — require fresh login
-        localStorage.removeItem('sc_session');
-        document.getElementById('login-screen').style.display='flex';
-        return;
-      }
-      UID=s.uid;ROLE=s.role||'admin';SITE_ID=s.site_id||null;
-      await boot({id:s.uid,role:s.role,site_id:s.site_id,full_name:s.name,email:s.email});
-      return;
-    }
-  }catch(e){}
-  localStorage.removeItem('sc_session');
   document.getElementById('login-screen').style.display='flex';
+  try{
+    const s=JSON.parse(localStorage.getItem('sc_auth_session')||'null');
+    if(!s?.refresh_token) { clearAuth(); return; }
+    TOKEN=s.access_token||null;REFRESH_TOKEN=s.refresh_token;SESSION_EXPIRES=Number(s.expires_at||0);UID=s.uid||null;
+    if(!TOKEN||SESSION_EXPIRES*1000<Date.now()+60000){
+      const refreshed=await authRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:REFRESH_TOKEN});
+      persistAuth(refreshed);
+    }
+    const user=await authRequest('/auth/v1/user','GET',null,TOKEN);
+    UID=user.id;persistAuth({access_token:TOKEN,refresh_token:REFRESH_TOKEN,expires_at:SESSION_EXPIRES,user});
+    await checkTrialStatus();
+    const profile=await loadAuthProfile(UID);
+    await boot(profile);
+  }catch(e){
+    clearAuth();document.getElementById('login-screen').style.display='flex';
+    if(e?.message&&!/JWT|refresh token|invalid/i.test(e.message))showLoginErr(e.message);
+  }
 }
 
 // ══════════════ BOOT ══════════════
@@ -2228,16 +2241,13 @@ async function boot(profile){
   // use passed profile or fetch it
   if(!profile){
     try{
-      const h={'apikey':KEY,'Content-Type':'application/json','Authorization':'Bearer '+KEY};
-      const r=await fetch(SB+`/rest/v1/user_profiles?id=eq.${UID}&select=*`,{headers:h});
-      const p=await r.json();
-      if(p&&p[0])profile=p[0];
+      profile=await loadAuthProfile(UID);
     }catch(e){}
   }
-  if(profile){ROLE=profile.role||'admin';SITE_ID=profile.site_id||null;}
+  if(profile){ROLE=profile.role==='admin'?'admin':'supervisor';SITE_ID=profile.site_id||null;} else {throw new Error('ملف المستخدم غير موجود');}
 
   document.getElementById('u-role').textContent=ROLE==='admin'?'أدمن':'مشرف';
-  const fullName=profile?.full_name||'حسن القاضي';
+  const fullName=profile?.full_name||profile?.email||'مستخدم التجربة';
   document.getElementById('u-name').textContent=fullName;
   // populate topbar account
   const tbAcc=document.getElementById('tb-account');
@@ -2458,7 +2468,7 @@ async function loadDash(){
         actHtml+=`<div class="activity-row">
           <div class="activity-dot" style="background:${col}"></div>
           <div class="activity-info">
-            <div class="ai-top">${r.item?.name||'—'} &nbsp;·&nbsp; <span style="color:${col}">${r.movement_type}</span> &nbsp;·&nbsp; ${(r.quantity||0).toLocaleString('ar-EG')} وحدة</div>
+            <div class="ai-top">${escapeHtml(r.item?.name||'—')} &nbsp;·&nbsp; <span style="color:${col}">${escapeHtml(r.movement_type||'')}</span> &nbsp;·&nbsp; ${(r.quantity||0).toLocaleString('ar-EG')} وحدة</div>
             <div class="ai-sub">📍 ${r.site?.name||'—'}</div>
           </div>
           <div class="activity-time">${r.movement_date||''}</div>
@@ -2541,27 +2551,29 @@ function renderMvTable(rows,showDir=false,canDelete=false){
   let mob='<div class="mob-card-list">';
   rows.forEach(r=>{
     const dir=r.direction||'رئيسي';
-    const typeBadge=`<span class="badge badge-${r.movement_type}" style="font-size:11px">${r.movement_type||'—'}</span>`;
-    const dirBadge=showDir?`<td><span class="badge badge-${dir==='داخلي'?'داخلي':dir==='تحويل'?'تحويل':'تسوية'}" style="font-size:10px">${dir}</span></td>`:'';
-    const attCell=r.attachment_url?`<a href="${r.attachment_url}" target="_blank" class="att-link">📎 مرفق</a>`:'';
+    const typeText=escapeHtml(r.movement_type||'—');
+    const dirText=escapeHtml(dir);
+    const typeBadge=`<span class="badge badge-${typeText}" style="font-size:11px">${typeText}</span>`;
+    const dirBadge=showDir?`<td><span class="badge badge-${dir==='داخلي'?'داخلي':dir==='تحويل'?'تحويل':'تسوية'}" style="font-size:10px">${dirText}</span></td>`:'';
+    const attCell=attachmentLink(r.attachment_url,'📎 مرفق');
     const delBtn=showDel?`<td><button class="btn-del-mv" onclick="deleteMv('${r.id}')" title="حذف الحركة">🗑️</button></td>`:'';
     const delMob=showDel?`<div class="mob-card-row" style="justify-content:flex-end"><button class="btn-del-mv" onclick="deleteMv('${r.id}')">🗑️ حذف الحركة</button></div>`:'';
     desk+=`<tr>
       <td>${r.movement_date||'—'}</td>
-      <td>${r.site?.name||'—'}</td>
-      <td>${r.item?.name||'—'}</td>
+      <td>${escapeHtml(r.site?.name||'—')}</td>
+      <td>${escapeHtml(r.item?.name||'—')}</td>
       <td>${typeBadge}</td>
       ${dirBadge}
       <td><strong>${(r.quantity||0).toLocaleString('ar')}</strong></td>
-      <td>${r.contractor?.name||''}</td>
-      <td style="color:var(--text3);font-size:12px">${r.note||''}${attCell?'<br>'+attCell:''}</td>
+      <td>${escapeHtml(r.contractor?.name||'')}</td>
+      <td style="color:var(--text3);font-size:12px">${escapeHtml(r.note||'')}${attCell?'<br>'+attCell:''}</td>
       ${delBtn}
     </tr>`;
     mob+=`<div class="mob-card-item">
       <div class="mob-card-header">
         <div>
-          <div class="mob-card-title">${r.item?.name||'—'}</div>
-          <div class="mob-card-sub">${r.site?.name||'—'}${r.contractor?.name?' · '+r.contractor.name:''}</div>
+          <div class="mob-card-title">${escapeHtml(r.item?.name||'—')}</div>
+          <div class="mob-card-sub">${escapeHtml(r.site?.name||'—')}${r.contractor?.name?' · '+escapeHtml(r.contractor.name):''}</div>
         </div>
         <div style="text-align:left">
           ${typeBadge}
@@ -2572,8 +2584,8 @@ function renderMvTable(rows,showDir=false,canDelete=false){
         <span class="mob-card-label">📅 التاريخ</span>
         <span class="mob-card-val">${r.movement_date||'—'}</span>
       </div>
-      ${r.note?`<div class="mob-card-row"><span class="mob-card-label">📝 ملاحظة</span><span class="mob-card-val" style="color:var(--text3);font-size:12px">${r.note}</span></div>`:''}
-      ${r.attachment_url?`<div class="mob-card-row"><span class="mob-card-label">📎 مرفق</span><span class="mob-card-val"><a href="${r.attachment_url}" target="_blank" class="att-link">عرض المرفق</a></span></div>`:''}
+      ${r.note?`<div class="mob-card-row"><span class="mob-card-label">📝 ملاحظة</span><span class="mob-card-val" style="color:var(--text3);font-size:12px">${escapeHtml(r.note)}</span></div>`:''}
+      ${r.attachment_url?`<div class="mob-card-row"><span class="mob-card-label">📎 مرفق</span><span class="mob-card-val">${attachmentLink(r.attachment_url,'عرض المرفق')}</span></div>`:''}
       ${delMob}
     </div>`;
   });
@@ -2747,7 +2759,7 @@ async function loadMvDaftary(){
       const dLbl=debtBalance>0?'دين عليه':debtBalance===0?'✅ متصفي':'⚠️ له فضل';
       table+=`<tr>
         <td>${r.movement_date||'—'}</td>
-        <td><span class="badge badge-${r.movement_type}" style="font-size:11px">${r.movement_type==='صادر'?'صادر للمقاول':r.movement_type==='وارد'?'وارد من المقاول':r.movement_type}</span></td>
+        <td><span class="badge badge-${escapeHtml(r.movement_type||'')}" style="font-size:11px">${escapeHtml(r.movement_type==='صادر'?'صادر للمقاول':r.movement_type==='وارد'?'وارد من المقاول':r.movement_type||'')}</span></td>
         <td><strong>${qty.toLocaleString('ar-EG')}</strong></td>
         <td style="color:var(--amber);font-weight:800;text-align:center">${isSadar?qty.toLocaleString('ar-EG'):'—'}</td>
         <td style="color:var(--green2);font-weight:800;text-align:center">${isRajaa?qty.toLocaleString('ar-EG'):'—'}</td>
@@ -3537,8 +3549,8 @@ async function saveSite(){
   const name=document.getElementById('s-name').value.trim();
   const supName=document.getElementById('s-sup-name').value.trim();
   const supPhone=document.getElementById('s-sup-phone').value.trim();
-  const supEmail=document.getElementById('s-sup-email').value.trim();
-  const supPass=document.getElementById('s-sup-pass').value.trim();
+  const supEmail='';
+  const supPass='';
   const mapsUrl=document.getElementById('s-maps').value.trim();
   const lat=document.getElementById('s-lat').value;
   const lng=document.getElementById('s-lng').value;
@@ -3558,25 +3570,7 @@ async function saveSite(){
       // Show opening balances form for new site
       showOpeningBalancesForm(siteId, name);
     }
-    if(supEmail&&supPass&&siteId){
-      toast('جاري إنشاء حساب المشرف...','ok');
-      try{
-        const hashed=await hashPass(supPass);
-        const newId=crypto.randomUUID();
-        await api('POST','/rest/v1/user_profiles',[{
-          id:newId,full_name:supName||name+' مشرف',
-          email:supEmail,password_hash:hashed,
-          role:'supervisor',site_id:siteId
-        }]);
-        toast('تم إنشاء حساب المشرف ✅','ok');
-        if(supPhone){
-          const phone='+20'+supPhone.replace(/^0/,'');
-          const msg=`مرحباً ${supName||''}،\nتم إنشاء حسابك في منظومة الشدة المعدنية.\n\n🔗 الرابط: https://hassanelkadey015-gif.github.io/scaffold-app/\n📧 الإيميل: ${supEmail}\n🔑 كلمة السر: ${supPass}\n\n📋 صلاحياتك: مشاهدة وتسجيل حركات موقع ${name} فقط\n\nإشراف: حسن القاضي`;
-          const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-          if(confirm('هل تريد إرسال بيانات الدخول على واتساب المشرف؟'))window.open(waUrl,'_blank');
-        }
-      }catch(ex){toast('خطأ في إنشاء الحساب: '+ex.message,'err');}
-    }
+    // Trial users are provisioned through Supabase Auth, never by storing passwords in this page.
     clearSiteForm();
     await loadSites();
     fillSelects();
@@ -3715,6 +3709,7 @@ async function loadItemsList(){
 function go(name){
   // block admin-only sections for supervisor
   const adminOnly=['sites-mgmt','users-mgmt','contractors-mgmt','items-mgmt','mv-transfer'];
+  if(name==='users-mgmt'){toast('إدارة الدخول من Supabase Auth؛ لا تُحفظ كلمات المرور داخل التطبيق.','err');return;}
   if(ROLE!=='admin'&&adminOnly.includes(name)){toast('هذا القسم للأدمن فقط','err');return;}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   if(name==='reports') setTimeout(initReportSelects,0);
@@ -4120,64 +4115,11 @@ function editUserById(id,fullName,email,role,siteId){
 }
 
 async function saveUser(){
-  const editId=document.getElementById('u-edit-id').value;
-  const fullName=document.getElementById('u-fullname').value.trim();
-  const email=document.getElementById('u-email').value.trim();
-  const pass=document.getElementById('u-pass').value.trim();
-  const role=document.getElementById('u-role-sel').value;
-  const siteId=document.getElementById('u-site-sel').value||null;
-  const phone=document.getElementById('u-phone').value.trim();
-
-  if(!fullName){toast('أدخل الاسم الكامل','err');return;}
-  if(!editId&&!email){toast('أدخل الإيميل','err');return;}
-  if(!editId&&!pass){toast('أدخل كلمة السر','err');return;}
-  if(role==='supervisor'&&!siteId){toast('اختر الموقع للمشرف','err');return;}
-
-  try{
-    const siteName=siteId?(SITES.find(s=>s.id===siteId)||{name:''}).name:'جميع المواقع';
-    if(editId){
-      const upd={full_name:fullName,role,site_id:role==='supervisor'?siteId:null};
-      if(email)upd.email=email;
-      if(pass){upd.password_hash=await hashPass(pass);}
-      await api('PATCH',`/rest/v1/user_profiles?id=eq.${editId}`,upd);
-      toast('تم تحديث المستخدم ✅','ok');
-      // send new pass via whatsapp if phone
-      if(phone&&pass){
-        const wp='+20'+phone.replace(/^0/,'');
-        const msg=`مرحباً ${fullName}،\nتم تحديث بيانات دخولك.\n\n🔗 الرابط: https://hassanelkadey015-gif.github.io/scaffold-app/\n📧 الإيميل: ${email}\n🔑 كلمة السر الجديدة: ${pass}\n\nإشراف: حسن القاضي`;
-        if(confirm('إرسال كلمة السر الجديدة على واتساب؟'))window.open(`https://wa.me/${wp}?text=${encodeURIComponent(msg)}`,'_blank');
-      }
-    }else{
-      // Create new user directly in user_profiles (no Supabase Auth)
-      const newId=crypto.randomUUID();
-      const hashed=await hashPass(pass);
-      const newUser={
-        id:newId,full_name:fullName,email,password_hash:hashed,
-        role,site_id:role==='supervisor'?siteId:null
-      };
-      await api('POST','/rest/v1/user_profiles',[newUser]);
-      toast('تم إنشاء المستخدم ✅','ok');
-      if(phone){
-        const wp='+20'+phone.replace(/^0/,'');
-        const siteLine=role==='supervisor'?`\n📋 صلاحياتك: مشاهدة وتسجيل حركات موقع ${siteName} فقط`:'\n📋 صلاحياتك: أدمن — جميع المواقع';
-        const msg=`مرحباً ${fullName}،\nتم إنشاء حسابك في منظومة الشدة المعدنية.\n\n🔗 الرابط: https://hassanelkadey015-gif.github.io/scaffold-app/\n📧 الإيميل: ${email}\n🔑 كلمة السر: ${pass}${siteLine}\n\nإشراف: حسن القاضي`;
-        if(confirm('إرسال بيانات الدخول على واتساب؟'))window.open(`https://wa.me/${wp}?text=${encodeURIComponent(msg)}`,'_blank');
-      }
-    }
-    clearUserForm();
-    await loadUsersList();
-  }catch(e){toast('خطأ: '+e.message,'err');}
+  toast('إضافة الحسابات تتم من Supabase Auth، ثم يُنشأ ملف المستخدم من المسؤول. لا تُدخل كلمة مرور هنا.','err');
 }
-
 async function deleteUser(userId,userName){
-  if(!confirm(`هل أنت متأكد من حذف المستخدم "${userName}"؟\nسيتم حذف حسابه نهائياً`))return;
-  try{
-    await api('DELETE',`/rest/v1/user_profiles?id=eq.${userId}`);
-    toast('تم حذف المستخدم ✅','ok');
-    await loadUsersList();
-  }catch(e){toast('خطأ في الحذف: '+e.message,'err');}
+  toast('حذف الحسابات يتم من لوحة Supabase Auth بعد مراجعة صلاحياته.','err');
 }
-
 
 function togglePass(){
   const inp=document.getElementById('li-pass');
@@ -4303,8 +4245,8 @@ async function loadDeductLog(){
     if(!rows.length){document.getElementById('deduct-log-wrap').innerHTML='<div class="empty-state">لا توجد مذكرات خصم</div>';return;}
     let h=`<div class="desk-table"><table><thead><tr><th>التاريخ</th><th>الموقع</th><th>المقاول</th><th>الصنف</th><th>الكمية</th><th>التفاصيل</th></tr></thead><tbody>`;
     rows.forEach(r=>{
-      const dAtt=r.attachment_url?`<br><a href="${r.attachment_url}" target="_blank" class="att-link">📎 مرفق</a>`:'';
-      h+=`<tr><td>${r.movement_date||''}</td><td>${r.site?.name||''}</td><td>${r.contractor?.name||''}</td><td>${r.item?.name||''}</td><td>${r.quantity}</td><td style="font-size:12px;max-width:260px">${r.note||''}${dAtt}</td></tr>`;
+      const dAtt=r.attachment_url?`<br>${attachmentLink(r.attachment_url,'📎 مرفق')}`:'';
+      h+=`<tr><td>${r.movement_date||''}</td><td>${escapeHtml(r.site?.name||'')}</td><td>${escapeHtml(r.contractor?.name||'')}</td><td>${escapeHtml(r.item?.name||'')}</td><td>${r.quantity}</td><td style="font-size:12px;max-width:260px">${escapeHtml(r.note||'')}${dAtt}</td></tr>`;
     });
     h+=`</tbody></table></div>`;
     document.getElementById('deduct-log-wrap').innerHTML=h;
@@ -4342,6 +4284,25 @@ function removeAtt(prefix){
   delete _attFiles[prefix];
 }
 
+function attachmentLink(value,label){
+  if(!value)return '';
+  const encoded=encodeURIComponent(String(value)).replace(/'/g,'%27');
+  return `<a href="#" target="_blank" class="att-link" onclick="openAttachment(event,'${encoded}')">${label}</a>`;
+}
+async function openAttachment(event,encodedPath){
+  event?.preventDefault();
+  const path=decodeURIComponent(encodedPath||'');
+  if(!path||path.startsWith('http')){toast('المرفق غير صالح أو تابع لإعداد قديم','err');return;}
+  const win=window.open('about:blank','_blank');if(win)win.opener=null;
+  try{
+    const encoded=path.split('/').map(encodeURIComponent).join('/');
+    const res=await fetch(`${SB}/storage/v1/object/sign/movement-attachments/${encoded}`,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:600})});
+    const data=await res.json();if(!res.ok)throw new Error(data.message||'تعذر فتح المرفق');
+    const signed=data.signedURL||data.signedUrl||'';if(!signed)throw new Error('لم يرجع رابط المرفق');const signedPath=signed.startsWith('/storage/v1/')?signed:'/storage/v1'+(signed.startsWith('/')?signed:'/'+signed);const url=signed.startsWith('http')?signed:SB+signedPath;
+    if(win)win.location=url;else window.location.href=url;
+  }catch(e){if(win)win.close();toast(e.message||'تعذر فتح المرفق','err');}
+}
+
 async function uploadAttachment(prefix){
   const file = _attFiles[prefix];
   if(!file) return null;
@@ -4349,7 +4310,8 @@ async function uploadAttachment(prefix){
   const now = new Date();
   const folder = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const safeName = file.name.replace(/[^a-zA-Z0-9._\-\u0600-\u06FF]/g,'_');
-  const path = `${folder}/${Date.now()}_${safeName}`;
+  if(!TOKEN||!SITE_ID) throw new Error('يجب تسجيل الدخول لموقع التجربة قبل رفع المرفق');
+  const path = `${SITE_ID}/${folder}/${Date.now()}_${safeName}`;
   
   // Show uploading state
   const prevDiv = document.getElementById(prefix+'-att-preview');
@@ -4358,7 +4320,7 @@ async function uploadAttachment(prefix){
   try{
     const res = await fetch(`${SB}/storage/v1/object/movement-attachments/${path}`,{
       method:'POST',
-      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':file.type,'x-upsert':'true'},
+      headers:{'apikey':KEY,'Authorization':'Bearer '+TOKEN,'Content-Type':file.type,'x-upsert':'true'},
       body: file
     });
     if(!res.ok){
@@ -4371,10 +4333,8 @@ async function uploadAttachment(prefix){
       }
       throw new Error(err);
     }
-    // Get public URL
-    const publicUrl = `${SB}/storage/v1/object/public/movement-attachments/${path}`;
     removeAtt(prefix);
-    return publicUrl;
+    return path;
   }catch(e){
     console.error('Upload failed:',e);
     removeAtt(prefix);
@@ -4434,9 +4394,9 @@ function renderMaintStore(rows){
       <td>${r.site?.name||''}</td>
       <td>${r.item?.name||''}</td>
       <td>${r.quantity}</td>
-      <td><span style="color:${col};font-weight:800">${r.status||''}</span></td>
-      <td>${r.contractor?.name||''}</td>
-      <td style="font-size:12px;max-width:200px">${r.note||''}</td>
+      <td><span style="color:${col};font-weight:800">${escapeHtml(r.status||'')}</span></td>
+      <td>${escapeHtml(r.contractor?.name||'')}</td>
+      <td style="font-size:12px;max-width:200px">${escapeHtml(r.note||'')}</td>
     </tr>`;
   });
   h+=`</tbody></table></div>`;
@@ -4444,10 +4404,10 @@ function renderMaintStore(rows){
   h+=`<div class="mob-card-list">`;
   rows.forEach(r=>{
     const col=statusColor[r.status]||'var(--text2)';
-    h+=`<div class="mob-card"><div class="mob-card-top"><span class="mob-card-title">${r.item?.name||''}</span><span style="color:${col};font-weight:800;font-size:13px">${r.status||''}</span></div>
-    <div class="mob-card-row"><span>${r.site?.name||''}</span><span>${r.quantity} قطعة</span></div>
-    <div class="mob-card-row"><span>${r.contractor?.name||''}</span><span>${r.entry_date||''}</span></div>
-    ${r.note?`<div style="font-size:12px;color:var(--text3);margin-top:4px">${r.note}</div>`:''}
+    h+=`<div class="mob-card"><div class="mob-card-top"><span class="mob-card-title">${escapeHtml(r.item?.name||'')}</span><span style="color:${col};font-weight:800;font-size:13px">${escapeHtml(r.status||'')}</span></div>
+    <div class="mob-card-row"><span>${escapeHtml(r.site?.name||'')}</span><span>${r.quantity} قطعة</span></div>
+    <div class="mob-card-row"><span>${escapeHtml(r.contractor?.name||'')}</span><span>${r.entry_date||''}</span></div>
+    ${r.note?`<div style="font-size:12px;color:var(--text3);margin-top:4px">${escapeHtml(r.note)}</div>`:''}
     </div>`;
   });
   h+=`</div>`;
@@ -4774,11 +4734,11 @@ function exportReportPDF(){
       <td>${r.movement_date||''}</td>
       <td>${r.site?.name||''}</td>
       <td>${r.item?.name||''}</td>
-      <td>${r.movement_type||''}</td>
-      <td>${r.direction||''}</td>
+      <td>${escapeHtml(r.movement_type||'')}</td>
+      <td>${escapeHtml(r.direction||'')}</td>
       <td style="font-weight:700;text-align:center">${(r.quantity||0).toLocaleString('ar-EG')}</td>
-      <td>${r.contractor?.name||'-'}</td>
-      <td style="font-size:11px">${r.note||'-'}</td>
+      <td>${escapeHtml(r.contractor?.name||'-')}</td>
+      <td style="font-size:11px">${escapeHtml(r.note||'-')}</td>
     </tr>`).join('');
 
   const printDate = new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
@@ -4837,7 +4797,7 @@ function exportReportPDF(){
 </head>
 <body>
 <div class="header">
-  <h1>🏭 تقرير حركة منظومة الشدة المعدنية</h1>
+  <h1>🏭 تقرير حركة خزان سماد حلوان</h1>
   <p>الفترة: ${from} إلى ${to} &nbsp;|&nbsp; تاريخ الطباعة: ${printDate}</p>
 </div>
 
@@ -4869,7 +4829,7 @@ function exportReportPDF(){
 </table>
 
 <div class="footer">
-  منظومة الشدة المعدنية &nbsp;|&nbsp; تم إنشاء هذا التقرير بتاريخ ${printDate}
+  خزان سماد حلوان &nbsp;|&nbsp; تم إنشاء هذا التقرير بتاريخ ${printDate}
 </div>
 
 <script>window.onload=()=>{window.print();}<\/script>
@@ -4894,7 +4854,7 @@ function shareReportWhatsApp(){
   const printDate = new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
 
   const msg =
-`🏭 *تقرير منظومة الشدة المعدنية*
+`🏭 *تقرير خزان سماد حلوان*
 📅 الفترة: ${from} → ${to}
 📍 الموقع: ${siteName}
 ━━━━━━━━━━━━━━━━━
@@ -4924,7 +4884,7 @@ function exportReportExcel(){
 
   // Header meta
   const metaRows=[
-    ['تقرير حركة الشدة المعدنية','','','','','','',''],
+    ['تقرير حركة خزان حلوان','','','','','','',''],
     [`الفترة: ${from} إلى ${to}`,'','','','','','',''],
     [`الموقع: ${siteName}  |  الصنف: ${itemName}`,'','','','','','',''],
     ['','','','','','','',''],
@@ -5049,7 +5009,7 @@ function previewImport(){
       let tbl=`<div class="desk-table"><table><thead><tr><th>#</th><th>التاريخ</th><th>الموقع</th><th>الصنف</th><th>النوع</th><th>الكمية</th><th>المقاول</th><th>الاتجاه</th></tr></thead><tbody>`;
       _impRows.slice(0,20).forEach((r,i)=>{
         const ok=siteNames.has(r.site_name)&&itemNames.has(r.item_name)&&validTypes.includes(r.movement_type)&&!isNaN(Number(r.quantity))&&r.movement_date;
-        tbl+=`<tr style="${ok?'':'background:rgba(248,113,113,.12);color:var(--red2)'}"><td>${i+1}</td><td>${r.movement_date}</td><td>${r.site_name}</td><td>${r.item_name}</td><td>${r.movement_type}</td><td>${r.quantity}</td><td>${r.contractor_name||'—'}</td><td>${r.direction||'رئيسي'}</td></tr>`;
+        tbl+=`<tr style="${ok?'':'background:rgba(248,113,113,.12);color:var(--red2)'}"><td>${i+1}</td><td>${escapeHtml(r.movement_date||'')}</td><td>${escapeHtml(r.site_name||'')}</td><td>${escapeHtml(r.item_name||'')}</td><td>${escapeHtml(r.movement_type||'')}</td><td>${escapeHtml(r.quantity??'')}</td><td>${escapeHtml(r.contractor_name||'—')}</td><td>${escapeHtml(r.direction||'رئيسي')}</td></tr>`;
       });
       tbl+='</tbody></table></div>';
       if(_impRows.length>20)tbl+=`<p style="color:var(--text3);font-size:12px;padding:6px 0">... و ${_impRows.length-20} صف آخر</p>`;
@@ -5358,7 +5318,7 @@ function renderConRpt(){
       const rC=running>0?'var(--red2)':running<0?'var(--green2)':'var(--text3)';
       html+=`<tr>
         <td>${r.movement_date||'—'}</td>
-        <td><span class="badge badge-${r.movement_type}" style="font-size:11px">${r.movement_type}</span></td>
+        <td><span class="badge badge-${escapeHtml(r.movement_type||'')}" style="font-size:11px">${escapeHtml(r.movement_type||'')}</span></td>
         <td><strong>${fmtAr(qty)}</strong></td>
         <td style="color:var(--amber);font-weight:800">${isSadar?fmtAr(qty):'—'}</td>
         <td style="color:var(--green2);font-weight:800">${isRadd?fmtAr(qty):'—'}</td>
@@ -5612,7 +5572,7 @@ function shareWhatsappDaftary(){
   });
   const debtLine=bal?`\n⚖️ *الدين الحالي: ${Math.abs(bal.conBal).toLocaleString('ar-EG')}* ${bal.conBal>0?'(دين عليه)':bal.conBal===0?'(متصفي)':'(له فضل)'}`:'' ;
   const whBal=bal?`\n🏭 صافي المخزن بعد المقاولين: ${bal.netWh.toLocaleString('ar-EG')}`:'';
-  const msg=`🏗️ *منظومة الشدة المعدنية*\n*كشف حساب المقاول*\n${'─'.repeat(30)}\n📍 الموقع: *${siteName}*\n👷 المقاول: *${conName}*\n📦 الصنف: *${itemName}*\n📅 ${today}\n${'─'.repeat(30)}\n${lines}${'─'.repeat(30)}${debtLine}${whBal}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
+  const msg=`🏗️ *خزان سماد حلوان*\n*كشف حساب المقاول*\n${'─'.repeat(30)}\n📍 الموقع: *${siteName}*\n👷 المقاول: *${conName}*\n📦 الصنف: *${itemName}*\n📅 ${today}\n${'─'.repeat(30)}\n${lines}${'─'.repeat(30)}${debtLine}${whBal}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
   // على الموبايل استخدام Web Share API (يفتح قائمة المشاركة)
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
     navigator.share({title:`كشف حساب — ${conName}`,text:msg}).catch(()=>{});
@@ -5645,7 +5605,7 @@ function shareWhatsappConRpt(){
       });
     }
   });
-  const msg=`🏗️ *منظومة الشدة المعدنية*\n*تقرير حركات المقاولين*\n${'─'.repeat(30)}\n📍 ${siteTxt}  |  👷 ${conTxt}  |  📦 ${itemTxt}\n${fromD?`📅 من: ${fromD}`:''} ${toD?`إلى: ${toD}`:''}\n🖨️ طُبع: ${today}\n${'─'.repeat(30)}${lines}${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
+  const msg=`🏗️ *خزان سماد حلوان*\n*تقرير حركات المقاولين*\n${'─'.repeat(30)}\n📍 ${siteTxt}  |  👷 ${conTxt}  |  📦 ${itemTxt}\n${fromD?`📅 من: ${fromD}`:''} ${toD?`إلى: ${toD}`:''}\n🖨️ طُبع: ${today}\n${'─'.repeat(30)}${lines}${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
     navigator.share({title:'تقرير المقاولين',text:msg}).catch(()=>{});
   } else {
@@ -5692,7 +5652,7 @@ tr:nth-child(even) td{background:#f8f9fb;}
 </style></head><body>
 <div class="hdr">
   <h1>📒 كشف حساب المقاول — الدفتري</h1>
-  <div class="sub">منظومة الشدة المعدنية — حسن شريف القاضي</div>
+  <div class="sub">خزان سماد حلوان — حازم أمين</div>
   <div class="meta">
     <span>📍 الموقع: <strong>${siteName}</strong></span>
     <span>👷 المقاول: <strong>${conName}</strong></span>
@@ -5719,7 +5679,7 @@ ${(()=>{
   out+='</tbody></table>';
   return out;
 })()}
-<div class="footer">🖨️ تم الطباعة بتاريخ ${today} — منظومة الشدة المعدنية © حسن القاضي</div>
+<div class="footer">🖨️ تم الطباعة بتاريخ ${today} — خزان سماد حلوان © حازم أمين</div>
 </body></html>`);
   printWin.document.close();
   setTimeout(()=>{printWin.print();},600);
@@ -5783,7 +5743,7 @@ body{margin:0;padding:14px 18px;background:#fff;color:#000;}
   </div>
 </div>
 ${tablesHtml}
-<div class="footer">منظومة الشدة المعدنية © حسن القاضي — GIECO</div>
+<div class="footer">خزان سماد حلوان © حازم أمين — GIECO</div>
 </body></html>`);
   printWin.document.close();
   setTimeout(()=>{printWin.print();},700);
@@ -5872,7 +5832,7 @@ tr:not([style]):nth-child(even) td{background:#f4f7fb;}
 <div class="hdr"><h1>${title}</h1></div>
 <div class="meta">${metaText}  |  ${today}</div>
 ${tblHtml}
-<div class="footer">منظومة الشدة المعدنية — حسن القاضي / GIECO</div>
+<div class="footer">خزان سماد حلوان — حازم أمين / GIECO</div>
 </body></html>`;
 }
 
@@ -6092,7 +6052,7 @@ function buildRealPdfBlob(tableEl, title, metaText){
           }
         },
         // فوتر
-        { text:'منظومة الشدة المعدنية — حسن القاضي / GIECO',
+        { text:'خزان سماد حلوان — حازم أمين / GIECO',
           alignment:'center', fontSize:8, color:'#999', margin:[0,10,0,0] }
       ],
       styles:{
@@ -6122,7 +6082,7 @@ function downloadDaftaryPdf(){
   const itemName=ITEMS.find(i=>i.id===itemId)?.name||'—';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${siteName}  |  ${conName}  |  ${itemName}  |  ${today}`;
-  const waText=`كشف حساب المقاول\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
+  const waText=`كشف حساب المقاول\n${meta}\n_خزان سماد حلوان — GIECO_`;
   smartShareReport(tbl,`دفتري_${conName}_${itemName}.html`,'كشف حساب المقاول — الدفتري',meta,waText);
 }
 
@@ -6137,7 +6097,7 @@ function downloadConRptPdf(){
   const toD=document.getElementById('con-rpt-to')?.value||'';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${siteName}  |  ${conName}  |  ${fromD?'من: '+fromD:''}  ${toD?'الى: '+toD:''}  |  ${today}`;
-  const waText=`تقرير حركات المقاولين\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
+  const waText=`تقرير حركات المقاولين\n${meta}\n_خزان سماد حلوان — GIECO_`;
   smartShareReport(tbl,`تقرير_مقاولين_${siteName}.html`,'تقرير حركات المقاولين',meta,waText);
 }
 
@@ -6211,7 +6171,7 @@ function downloadLogPdf(){
   if(fromD)parts.push('من: '+fromD);
   if(toD)parts.push('إلى: '+toD);
   const meta=parts.join('  |  ')+'  |  '+today;
-  const waText=`سجل الحركات\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
+  const waText=`سجل الحركات\n${meta}\n_خزان سماد حلوان — GIECO_`;
   smartShareReport(tbl,`سجل_حركات_${siteName}.html`,'سجل الحركات',meta,waText);
 }
 
@@ -6222,7 +6182,7 @@ function downloadConLogPdf(){
   const toD=document.getElementById('mi-log-to')?.value||'';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${fromD?'من: '+fromD:''}  ${toD?'الى: '+toD:''}  |  ${today}`;
-  const waText=`سجل حركات المقاولين\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
+  const waText=`سجل حركات المقاولين\n${meta}\n_خزان سماد حلوان — GIECO_`;
   smartShareReport(tbl,'سجل_حركات_المقاولين.html','سجل حركات المقاولين',meta,waText);
 }
 
@@ -6307,7 +6267,7 @@ function renderSiteStock(){
         <td style="padding:5px 10px;${mtColor}">${mt}</td>
         <td style="padding:5px 10px;text-align:center;font-weight:700">${parseFloat(r.quantity)||0}</td>
         <td style="padding:5px 10px">${r.contractor_name||r.contractor_id||'—'}</td>
-        <td style="padding:5px 10px;color:var(--text-muted)">${r.notes||''}</td>
+        <td style="padding:5px 10px;color:var(--text-muted)">${escapeHtml(r.notes||'')}</td>
       </tr>`;
     }).join('');
     html+=`<tr style="${rowBg}" id="ss-row-${itm.id}">
@@ -6401,7 +6361,7 @@ function printSiteStock(){
 <div class="hdr"><h1>🏗️ تقرير أصناف الموقع</h1>
 <div class="meta"><span>📍 ${siteName}</span>${fromD?`<span>من: ${fromD}</span>`:''}${toD?`<span>إلى: ${toD}</span>`:''}<span>📅 طُبع: ${today}</span></div></div>
 ${tableHtml}
-<div class="footer">منظومة الشدة المعدنية © حسن القاضي — GIECO</div>
+<div class="footer">خزان سماد حلوان © حازم أمين — GIECO</div>
 </body></html>`);
   printWin.document.close();
   setTimeout(()=>{printWin.print();},700);
@@ -6417,7 +6377,7 @@ function downloadSiteStockPdf(){
   const toD=document.getElementById('ss-rpt-to')?.value||'';
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const meta=`${siteName}  |  ${fromD?'من: '+fromD:''}  ${toD?'الى: '+toD:''}  |  ${today}`;
-  const waText=`أصناف الموقع\n${meta}\n_منظومة الشدة المعدنية — GIECO_`;
+  const waText=`أصناف الموقع\n${meta}\n_خزان سماد حلوان — GIECO_`;
   smartShareReport(tbl,`أصناف_${siteName}.html`,'أصناف الموقع',meta,waText);
 }
 
@@ -6446,7 +6406,7 @@ function shareWhatsappSiteStock(){
   });
 
   const items=Object.values(itemMap);
-  let msg=`🏗️ أصناف الموقع — منظومة الشدة\n📍 الموقع: ${siteName}\n`;
+  let msg=`🏗️ أصناف الموقع — خزان حلوان\n📍 الموقع: ${siteName}\n`;
   if(fromD||toD)msg+=`📅 الفترة: ${fromD||'البداية'} — ${toD||'الآن'}\n`;
   msg+=`🗓️ ${today}\n${'─'.repeat(30)}\n\n`;
   items.forEach((itm,i)=>{
@@ -6683,7 +6643,7 @@ function printInvDashboard(){
   <h1>📈 داشبورد المخزون التفصيلي</h1>
   <p style="font-size:11px;color:#555">🗓️ ${today}</p>
   ${tableEl.innerHTML}
-  <div class="footer">منظومة الشدة المعدنية — GIECO</div>
+  <div class="footer">خزان سماد حلوان — GIECO</div>
   </body></html>`);
   w.document.close();
   setTimeout(()=>w.print(),400);
@@ -6956,7 +6916,7 @@ function exportDailyReportPDF(){
   <h1>📋 التقرير اليومي — ${dateVal}</h1>
   <p style="font-size:12px;color:#555">📍 الموقع: ${siteName} | 🖨️ تاريخ الطباعة: ${today}</p>
   ${wrap.innerHTML}
-  <div class="footer">منظومة الشدة المعدنية — GIECO</div>
+  <div class="footer">خزان سماد حلوان — GIECO</div>
   </body></html>`);
   w.document.close();
   setTimeout(()=>{w.print();},400);
@@ -6978,7 +6938,7 @@ function shareDailyReportWA(){
   Object.values(iMap).forEach((it,i) => {
     lines += `\n${i+1}. ${it.name} ${it.unit}: *${it.qty.toLocaleString('ar-EG')}*`;
   });
-  const msg = `📋 *التقرير اليومي — منظومة الشدة المعدنية*\n📅 التاريخ: ${dateVal}\n📍 الموقع: ${siteName}\n🖨️ ${today}\n${'─'.repeat(30)}${lines}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
+  const msg = `📋 *التقرير اليومي — خزان سماد حلوان*\n📅 التاريخ: ${dateVal}\n📍 الموقع: ${siteName}\n🖨️ ${today}\n${'─'.repeat(30)}${lines}\n${'─'.repeat(30)}\n_تم التصدير من منظومة GIECO_`;
   if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){
     navigator.share({title:'التقرير اليومي',text:msg}).catch(()=>{});
   } else {
@@ -7081,7 +7041,7 @@ function _pgBody(d){
   const today=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
   const cardsH=d.cards.length?`<div class="cards">${d.cards.map(c=>`<div class="c"><div class="l">${esc(c.l)}</div><div class="v">${esc(c.v)}</div>${c.u?`<div class="u">${esc(c.u)}</div>`:''}</div>`).join('')}</div>`:'';
   const tabH=d.tables.map(t=>`${t.cap?`<div class="st">${esc(t.cap)}</div>`:''}<table>${t.head.some(h=>h)?`<thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>`:''}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
-  return `<div class="h"><h1>${esc(d.title)}</h1><p>منظومة الشدة المعدنية — ${esc(today)}${who?' — '+esc(who):''}</p></div>${cardsH}${tabH}<div class="f">منظومة الشدة المعدنية | ${esc(APP_VER)}</div>`;
+  return `<div class="h"><h1>${esc(d.title)}</h1><p>خزان سماد حلوان — ${esc(today)}${who?' — '+esc(who):''}</p></div>${cardsH}${tabH}<div class="f">خزان سماد حلوان | ${esc(APP_VER)}</div>`;
 }
 // ── مولّد PDF محلي: يرسم الجداول على canvas ويضمّها كصور JPEG داخل ملف PDF (بدون أي مكتبة خارجية) ──
 async function _pgPdfBlob(d,appVer){
@@ -7106,7 +7066,7 @@ async function _pgPdfBlob(d,appVer){
   newPage();
   // العنوان
   setF('900',44);ctx.fillStyle='#1a1a2e';ctx.textAlign='center';ctx.fillText(d.title,W/2,y+26);y+=58;
-  setF('400',22);ctx.fillStyle='#555';ctx.fillText('منظومة الشدة المعدنية — '+date,W/2,y+12);y+=34;
+  setF('400',22);ctx.fillStyle='#555';ctx.fillText('خزان سماد حلوان — '+date,W/2,y+12);y+=34;
   ctx.fillStyle='#1a1a2e';ctx.fillRect(M,y,W-2*M,4);y+=24;
   // المربعات
   if(d.cards.length){
@@ -7161,7 +7121,7 @@ async function _pgPdfBlob(d,appVer){
   }
   // تذييل + ترقيم
   pages.forEach((c,i)=>{const g=c.getContext('2d');g.direction='rtl';g.textBaseline='middle';g.textAlign='center';
-    g.font='400 18px '+FONT;g.fillStyle='#999';g.fillText('منظومة الشدة المعدنية | '+(appVer||'')+' | صفحة '+(i+1)+' / '+pages.length,W/2,H-30);});
+    g.font='400 18px '+FONT;g.fillStyle='#999';g.fillText('خزان سماد حلوان | '+(appVer||'')+' | صفحة '+(i+1)+' / '+pages.length,W/2,H-30);});
   // JPEG → PDF
   const jpgs=[];
   for(const c of pages){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));jpgs.push(new Uint8Array(await b.arrayBuffer()));}
