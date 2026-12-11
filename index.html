@@ -2195,7 +2195,6 @@ async function doLogin(){
     persistAuth(auth);
     if(!UID) throw new Error('لم يرجع Supabase هوية الحساب');
     const profile=await loadAuthProfile(UID);
-    clearFail(email);
     await boot(profile);
   }catch(e){
     clearAuth();
