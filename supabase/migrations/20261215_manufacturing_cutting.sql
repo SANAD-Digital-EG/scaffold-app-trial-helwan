@@ -37,18 +37,14 @@ create policy manufacturing_orders_read on public.manufacturing_orders
  for select to authenticated
  using (private.trial_active() and private.is_trial_member() and site_id=private.trial_site_id());
 
-drop policy if exists manufacturing_orders_admin_insert on public.manufacturing_orders;
-create policy manufacturing_orders_admin_insert on public.manufacturing_orders
- for insert to authenticated
- with check (private.trial_active() and private.is_trial_admin() and site_id=private.trial_site_id() and created_by=(select auth.uid()));
-
 drop policy if exists manufacturing_lines_read on public.manufacturing_order_lines;
 create policy manufacturing_lines_read on public.manufacturing_order_lines
  for select to authenticated
  using (exists (select 1 from public.manufacturing_orders o where o.id=order_id));
 
 grant select on public.manufacturing_orders, public.manufacturing_order_lines to authenticated;
-grant insert on public.manufacturing_orders, public.manufacturing_order_lines to authenticated;
+revoke insert, update, delete, truncate, references, trigger on public.manufacturing_orders from anon, authenticated;
+revoke insert, update, delete, truncate, references, trigger on public.manufacturing_order_lines from anon, authenticated;
 
 create or replace function public.apply_manufacturing_cut(
   p_site_id uuid,
@@ -66,7 +62,7 @@ create or replace function public.apply_manufacturing_cut(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public, private, pg_temp
+set search_path = ''
 as $$
 declare
   v_order_id uuid;
@@ -75,7 +71,10 @@ declare
   v_input_total numeric;
   v_accounted numeric;
 begin
-  if auth.uid() is null or not private.trial_active() or not private.is_trial_admin()
+  if auth.uid() is null or p_site_id is null or p_source_item_id is null or p_output_item_id is null
+     or p_source_qty is null or p_source_length_m is null or p_output_qty is null
+     or p_output_length_m is null or p_remnant_qty is null or p_scrap_length_m is null
+     or not private.trial_active() or not private.is_trial_admin()
      or p_site_id <> private.trial_site_id() then
     raise exception 'غير مصرح بتنفيذ التصنيع لهذا الموقع';
   end if;
@@ -100,9 +99,16 @@ begin
   end if;
 
   perform pg_advisory_xact_lock(hashtext(p_site_id::text || ':' || p_source_item_id::text));
+  -- Match the app's mvKind/mvEffect warehouse-balance rules exactly.
   select coalesce(sum(case
-    when movement_type in ('وارد','افتتاحي','opening_balance','مرتجع','تسوية') and coalesce(direction,'') not in ('داخلي','تحويل') then quantity
-    when movement_type='صادر' and coalesce(direction,'') not in ('داخلي','تحويل') then -quantity
+    when movement_type in ('opening_balance','افتتاحي') then quantity
+    when direction='داخلي' or contractor_id is not null then
+      case when movement_type in ('صادر','خصم','withdrawal') or movement_type like 'صادر%' then -quantity else quantity end
+    when direction='تحويل' then case when movement_type='صادر' then -quantity else quantity end
+    when movement_type='صرف موقع' then -quantity
+    when movement_type='مرتجع' and coalesce(note,'') like 'مرتجع موقع%' then quantity
+    when movement_type='صادر' then -quantity
+    when movement_type in ('وارد','مرتجع','تسوية','return') then quantity
     else 0 end),0)
     into v_balance
     from public.movements
