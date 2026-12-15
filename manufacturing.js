@@ -8,7 +8,7 @@
     box.innerHTML='<div class="loading"><div class="spinner"></div></div>';
     try{
       const site=ROLE==='admin'?(el('mfg-site')?.value||''):(SITE_ID||'');
-      const q='/rest/v1/manufacturing_orders?select=id,order_no,status,note,created_at,site:site_id(name),lines:manufacturing_order_lines(line_type,quantity,unit_length_m,item:item_id(name))'+(site?'&site_id=eq.'+encodeURIComponent(site):'')+'&order=created_at.desc&limit=50';
+      const q='/rest/v1/manufacturing_orders?select=id,order_no,status,note,created_at,site:sites(name),lines:manufacturing_order_lines(line_type,quantity,unit_length_m,item:items(name))'+(site?'&site_id=eq.'+encodeURIComponent(site):'')+'&order=created_at.desc&limit=50';
       const rows=await GET(q)||[];
       box.innerHTML=rows.length?'<div class="desk-table"><table><thead><tr><th>رقم الأمر</th><th>الموقع</th><th>التاريخ</th><th>التفاصيل</th><th>ملاحظة</th></tr></thead><tbody>'+rows.map(r=>{
         const detail=(r.lines||[]).map(l=>(l.line_type==='input'?'خصم':l.line_type==='scrap'?'هالك':'ناتج')+' '+(l.item?.name||'')+' — '+l.quantity+' × '+l.unit_length_m+'م').join('<br>');
@@ -47,7 +47,7 @@
         p_remnant_item_id:rq>0?rem:null,p_remnant_qty:rq,p_remnant_length_m:rq>0?rl:0,
         p_scrap_length_m:scrap,p_note:el('mfg-note').value||null
       });
-      toast('تم اعتماد أمر التصنيع رقم #'+result.order_no+' بنجاح','ok');
+      toast('تم اعتماد أمر التصنيع بنجاح','ok');
       ['mfg-source-qty','mfg-output-qty','mfg-remnant-qty','mfg-scrap','mfg-note'].forEach(id=>{if(el(id))el(id).value='';});
       await window.loadManufacturing();
     }catch(e){toast('فشل اعتماد التصنيع: '+e.message,'err');}
