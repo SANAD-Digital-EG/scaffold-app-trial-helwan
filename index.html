@@ -984,6 +984,7 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 
       <div class="nav-section">الصيانات</div>
       <div class="nav-item" onclick="go('maintenance')" id="n-maintenance"><span class="ico">🔧</span> مخزن الصيانات</div>
+      <div class="nav-item" onclick="go('manufacturing')" id="n-manufacturing"><span class="ico">✂️</span> التصنيع والقص</div>
 
       <div class="nav-section">التقارير</div>
       <div class="nav-item" onclick="go('reports')" id="n-reports"><span class="ico">📊</span> التقارير الدورية</div>
@@ -1960,6 +1961,36 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
         </div>
       </div>
 
+
+      <!-- ══ MANUFACTURING / CUTTING ══ -->
+      <div class="page" id="page-manufacturing">
+        <div class="page-title">✂️ التصنيع والقص وتحويل المقاسات</div>
+        <div id="mfg-admin-note" class="card card-body" style="display:none;color:var(--amber)">اعتماد أوامر التصنيع متاح للأدمن فقط. يمكنك الاطلاع على السجل.</div>
+        <div class="card card-body" style="padding:22px;margin-bottom:18px">
+          <h3 style="margin:0 0 16px;color:var(--amber)">أمر قص جديد</h3>
+          <div class="form-grid">
+            <div class="fg"><label>الموقع / المخزن</label><select id="mfg-site"></select></div>
+            <div class="fg"><label>الصنف الخام</label><select id="mfg-source"><option value="">اختر الصنف</option></select></div>
+            <div class="fg"><label>عدد المواسير الخام</label><input id="mfg-source-qty" type="number" min="0.001" step="0.001" placeholder="مثال: 10"></div>
+            <div class="fg"><label>طول الماسورة الخام (متر)</label><input id="mfg-source-length" type="number" min="0.001" step="0.001" value="6"></div>
+            <div class="fg"><label>صنف الناتج</label><select id="mfg-output"><option value="">اختر الصنف</option></select></div>
+            <div class="fg"><label>عدد قطع الناتج</label><input id="mfg-output-qty" type="number" min="0.001" step="0.001" placeholder="مثال: 10"></div>
+            <div class="fg"><label>طول القطعة الناتجة (متر)</label><input id="mfg-output-length" type="number" min="0.001" step="0.001" value="2"></div>
+            <div class="fg"><label>صنف الباقي القابل للاستخدام</label><select id="mfg-remnant"><option value="">اختر الصنف (إن وجد)</option></select></div>
+            <div class="fg"><label>عدد قطع الباقي</label><input id="mfg-remnant-qty" type="number" min="0" step="0.001" placeholder="مثال: 10"></div>
+            <div class="fg"><label>طول كل باقي (متر)</label><input id="mfg-remnant-length" type="number" min="0" step="0.001" value="4"></div>
+            <div class="fg"><label>إجمالي الهالك (متر)</label><input id="mfg-scrap" type="number" min="0" step="0.001" value="0"></div>
+            <div class="fg"><label>ملاحظات أمر التصنيع</label><input id="mfg-note" type="text" placeholder="اختياري"></div>
+          </div>
+          <div id="mfg-balance-preview" class="card" style="padding:12px;margin:14px 0;border:1px solid var(--border2)">أدخل الكميات والأطوال لمعاينة ميزان القص.</div>
+          <button class="btn btn-primary" id="mfg-submit" onclick="submitManufacturing()">اعتماد أمر التصنيع</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📋 سجل أوامر التصنيع</h3><button class="btn btn-ghost" onclick="loadManufacturing()">تحديث</button></div>
+          <div id="mfg-history" style="padding:16px"><div class="empty">افتح القسم لعرض السجل</div></div>
+        </div>
+      </div>
+
     </div><!-- /main -->
   </div><!-- /layout -->
 
@@ -1983,7 +2014,7 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 const TRIAL_CONFIG = window.SCAFFOLD_TRIAL_CONFIG || {};
 const SB = String(TRIAL_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
 const KEY = String(TRIAL_CONFIG.publishableKey || '');
-const APP_VER = 'v13.1';
+const APP_VER = 'v13.2';
 async function forceUpdate(){
   const btn=document.getElementById('update-btn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
@@ -3715,7 +3746,7 @@ async function loadItemsList(){
 // ══════════════ NAVIGATION ══════════════
 function go(name){
   // block admin-only sections for supervisor
-  const adminOnly=['sites-mgmt','users-mgmt','contractors-mgmt','items-mgmt','mv-transfer'];
+  const adminOnly=['sites-mgmt','users-mgmt','contractors-mgmt','items-mgmt','mv-transfer','manufacturing'];
   if(name==='users-mgmt'){toast('إدارة الدخول من Supabase Auth؛ لا تُحفظ كلمات المرور داخل التطبيق.','err');return;}
   if(ROLE!=='admin'&&adminOnly.includes(name)){toast('هذا القسم للأدمن فقط','err');return;}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -3737,6 +3768,7 @@ function go(name){
   else if(name==='mv-deduct'){fillDeductSelects();loadDeductLog();}
   else if(name==='maintenance'){fillMaintSelects();loadMaintenanceStore();}
   else if(name==='daily-report')initDailyReport();
+  else if(name==='manufacturing'){refreshManufacturingSelects();loadManufacturing();}
 }
 
 // ══════════════ MM DESTINATION LOGIC ══════════════
@@ -7205,5 +7237,7 @@ function uxFab(){
   window.go=function(){ uxClearCF(); const r=__go.apply(this,arguments); uxFab(); return r; };
 })();
 </script>
+<script src="./manufacturing.js"></script>
+
 </body>
 </html>
