@@ -3746,7 +3746,7 @@ async function loadItemsList(){
 // ══════════════ NAVIGATION ══════════════
 function go(name){
   // block admin-only sections for supervisor
-  const adminOnly=['sites-mgmt','users-mgmt','contractors-mgmt','items-mgmt','mv-transfer','manufacturing'];
+  const adminOnly=['sites-mgmt','users-mgmt','contractors-mgmt','items-mgmt','mv-transfer'];
   if(name==='users-mgmt'){toast('إدارة الدخول من Supabase Auth؛ لا تُحفظ كلمات المرور داخل التطبيق.','err');return;}
   if(ROLE!=='admin'&&adminOnly.includes(name)){toast('هذا القسم للأدمن فقط','err');return;}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
