@@ -14,14 +14,17 @@
   function getSites(){ return (typeof SITES !== 'undefined' && Array.isArray(SITES)) ? SITES : []; }
 
   function inject() {
-    if ($('n-gieco-fixed-assets')) return;
-    const nav = document.createElement('div');
-    nav.className = 'nav-item';
-    nav.id = 'n-gieco-fixed-assets';
-    nav.innerHTML = '<span class="ico">🧾</span> أذون الأصول الثابتة';
-    nav.onclick = function(){ go('gieco-fixed-assets'); };
-    const anchor = $('n-mv-log') || $('n-mv-transfer');
-    if (anchor) anchor.insertAdjacentElement('afterend', nav);
+    // Navigation and page are created independently so an existing static menu link
+    // never prevents the form page from being initialized.
+    if (!$('n-gieco-fixed-assets')) {
+      const nav = document.createElement('div');
+      nav.className = 'nav-item';
+      nav.id = 'n-gieco-fixed-assets';
+      nav.innerHTML = '<span class="ico">🧾</span> أذون الأصول الثابتة';
+      nav.onclick = function(){ go('gieco-fixed-assets'); };
+      const anchor = $('n-mv-log') || $('n-mv-transfer');
+      if (anchor) anchor.insertAdjacentElement('afterend', nav);
+    }
 
     const main = $('main');
     if (!main || $('page-gieco-fixed-assets')) return;
@@ -343,6 +346,7 @@
     if($('gfa-lines-count'))$('gfa-lines-count').textContent=rows.length+' بند مكتمل';
   }
 
-  document.addEventListener('DOMContentLoaded',inject);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',inject,{once:true});
+  else inject();
   window.GIECOFixedAssetForms={setType:setType,printForm:printForm,saveForm:saveForm,loadHistory:loadHistory};
 })();
