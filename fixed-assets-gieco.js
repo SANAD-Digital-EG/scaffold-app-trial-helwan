@@ -27,8 +27,10 @@
     }
 
     const main = $('main');
-    if (!main || $('page-gieco-fixed-assets')) return;
-    const page = document.createElement('div');
+    if (!main) return;
+    let page = $('page-gieco-fixed-assets');
+    if (!page) {
+      page = document.createElement('div');
     page.className = 'page';
     page.id = 'page-gieco-fixed-assets';
     page.innerHTML = [
@@ -74,10 +76,14 @@
       '<button class="btn btn-ghost btn-sm" id="gfa-refresh-history" type="button">تحديث السجل</button></div>',
       '</div>'
     ].join('');
-    main.appendChild(page);
-    installStyles();
-    buildRows();
-    bindEvents();
+      main.appendChild(page);
+    }
+    if (page.dataset.gfaInitialized !== '1') {
+      installStyles();
+      buildRows();
+      bindEvents();
+      page.dataset.gfaInitialized = '1';
+    }
 
     if (typeof go === 'function' && !go.__gfaWrapped) {
       const originalGo = go;
@@ -119,7 +125,8 @@
 
   function buildRows() {
     const body = $('gfa-entry-rows');
-    if (!body || body.children.length) return;
+    if (!body) return;
+    if (!body.children.length) {
     let html = '';
     for (let i=1;i<=16;i++) {
       html += '<tr data-row="' + i + '">' +
@@ -133,6 +140,9 @@
         '<td><input data-k="notes" aria-label="ملاحظات ' + i + '"></td></tr>';
     }
     body.innerHTML = html;
+    }
+    if (body.dataset.eventsBound === '1') return;
+    body.dataset.eventsBound = '1';
     body.addEventListener('input', updateLineCount);
     body.addEventListener('change', function(e){
       if (e.target.matches('[data-k="item"]')) {
