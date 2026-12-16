@@ -157,6 +157,12 @@
       sel.innerHTML='<option value="">اختر الصنف</option>'+getItems().map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');
       sel.value=old;
     });
+    const saveButton=$('gfa-save');
+    if(saveButton){
+      const isAdmin=(typeof ROLE!=='undefined' && ROLE==='admin');
+      saveButton.disabled=!isAdmin;
+      saveButton.title=isAdmin?'':'التسجيل متاح للأدمن فقط';
+    }
   }
 
   function setType(type) {
