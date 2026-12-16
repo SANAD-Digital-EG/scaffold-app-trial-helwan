@@ -2085,7 +2085,7 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 const TRIAL_CONFIG = window.SCAFFOLD_TRIAL_CONFIG || {};
 const SB = String(TRIAL_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
 const KEY = String(TRIAL_CONFIG.publishableKey || '');
-const APP_VER = 'v13.4';
+const APP_VER = 'v13.5';
 async function forceUpdate(){
   const btn=document.getElementById('update-btn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
