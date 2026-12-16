@@ -2085,7 +2085,7 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 const TRIAL_CONFIG = window.SCAFFOLD_TRIAL_CONFIG || {};
 const SB = String(TRIAL_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
 const KEY = String(TRIAL_CONFIG.publishableKey || '');
-const APP_VER = 'v13.5';
+const APP_VER = 'v13.6';
 async function forceUpdate(){
   const btn=document.getElementById('update-btn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
@@ -4581,6 +4581,9 @@ function triggerInstall(){
   </button>
   <button class="mob-nav-btn" onclick="go('reports');setMobNav(this)" id="mn-rep">
     <span class="ico">📋</span><span>تقارير</span>
+  </button>
+  <button class="mob-nav-btn" onclick="go('manufacturing');setMobNav(this)" id="mn-manufacturing">
+    <span class="ico">✂️</span><span>التصنيع</span>
   </button>
 </div>
 
