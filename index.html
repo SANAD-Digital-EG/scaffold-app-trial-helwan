@@ -975,6 +975,7 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
       <div class="nav-item" onclick="go('mv-internal')" id="n-mv-internal"><span class="ico">🏗️</span> حركة داخلية</div>
       <div class="nav-item" onclick="go('mv-transfer')" id="n-mv-transfer"><span class="ico">↔️</span> تحويل بين مواقع</div>
       <div class="nav-item" onclick="go('mv-log')" id="n-mv-log"><span class="ico">🔄</span> سجل الحركات</div>
+      <div class="nav-item" onclick="go('gieco-fixed-assets')" id="n-gieco-fixed-assets"><span class="ico">🧾</span> أذون الأصول الثابتة</div>
 
       <div class="nav-section">المخزون</div>
       <div class="nav-item" onclick="go('inventory')" id="n-inventory"><span class="ico">📦</span> الأرصدة الحالية</div>
@@ -1044,6 +1045,10 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
           <button class="dash-nav-btn dnb-red" onclick="go('mv-log')">
             <span class="dnb-icon">📋</span>
             <span class="dnb-label">سجل الحركات</span>
+          </button>
+          <button class="dash-nav-btn dnb-blue" onclick="go('gieco-fixed-assets')">
+            <span class="dnb-icon">🧾</span>
+            <span class="dnb-label">أذون الأصول الثابتة</span>
           </button>
         </div>
 
@@ -2014,7 +2019,7 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
 const TRIAL_CONFIG = window.SCAFFOLD_TRIAL_CONFIG || {};
 const SB = String(TRIAL_CONFIG.supabaseUrl || '').replace(/\/+$/, '');
 const KEY = String(TRIAL_CONFIG.publishableKey || '');
-const APP_VER = 'v13.3';
+const APP_VER = 'v13.4';
 async function forceUpdate(){
   const btn=document.getElementById('update-btn');
   if(btn){btn.textContent='⏳';btn.disabled=true;}
@@ -3769,6 +3774,7 @@ function go(name){
   else if(name==='maintenance'){fillMaintSelects();loadMaintenanceStore();}
   else if(name==='daily-report')initDailyReport();
   else if(name==='manufacturing'){refreshManufacturingSelects();loadManufacturing();}
+  else if(name==='gieco-fixed-assets'){window.GIECOFixedAssetForms?.refresh?.();}
 }
 
 // ══════════════ MM DESTINATION LOGIC ══════════════

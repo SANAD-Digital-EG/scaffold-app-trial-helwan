@@ -1,5 +1,5 @@
-// Service Worker — خزان سماد حلوان v13.3
-const CACHE = 'scaffold-helwan-trial-v13.3-sanad-login-logo';
+// Service Worker — خزان سماد حلوان v13.4
+const CACHE = 'scaffold-helwan-trial-v13.4-sanad-login-logo';
 const ASSETS = [
   './',
   './index.html',
