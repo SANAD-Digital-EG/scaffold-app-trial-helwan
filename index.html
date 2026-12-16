@@ -1996,6 +1996,72 @@ button,.nav-item{ -webkit-tap-highlight-color:transparent; }
         </div>
       </div>
 
+
+      <!-- GIECO fixed asset vouchers: static shell so navigation never opens an empty page -->
+      <div class="page" id="page-gieco-fixed-assets">
+        <div id="gieco-fa" dir="rtl">
+          <div class="page-title">🧾 أذون الأصول الثابتة - GIECO</div>
+          <div class="card card-body" style="padding:18px;margin-bottom:14px">
+            <div class="gfa-toolbar">
+              <div class="gfa-type-tabs">
+                <button class="btn btn-primary" id="gfa-tab-in" type="button">إذن وارد أصل ثابت</button>
+                <button class="btn btn-ghost" id="gfa-tab-out" type="button">إذن صادر أصل ثابت</button>
+              </div>
+              <div class="gfa-actions">
+                <button class="btn btn-ghost" id="gfa-print" type="button">🖨️ طباعة النموذج</button>
+                <button class="btn btn-primary" id="gfa-save" type="button">💾 تسجيل الحركة بالمخزون</button>
+              </div>
+            </div>
+            <div class="gfa-note">نموذجان مطابقان لبنية الفورمين الورقيين المرفقين: وارد F-CAF-01-04 وصادر F-CAF-01-05. يحتوي كل نموذج على 16 بندًا وبيانات الإذن والاعتمادات والسائق/المستلم. لا يتم ترحيل أي حركة إلا بعد الضغط على تسجيل الإذن.</div>
+            <div class="gfa-fields">
+              <div class="fg"><label>رقم الإذن</label><input id="gfa-doc-no" type="text" placeholder="مثال: 0005767"></div>
+              <div class="fg"><label>رقم مسلسل</label><input id="gfa-serial-no" type="text"></div>
+              <div class="fg"><label>اسم الموقع / المشروع</label><select id="gfa-site"><option value="">اختر الموقع</option></select></div>
+              <div class="fg"><label>التاريخ</label><input id="gfa-date" type="date"></div>
+              <div class="fg"><label>رقم الإدارة / القسم</label><input id="gfa-dept" type="text"></div>
+              <div class="fg"><label id="gfa-party-label">جهة الوارد لها الأصل الثابت</label><input id="gfa-party" type="text"></div>
+              <div class="fg" id="gfa-ref-wrap"><label>رقم صادر أصل ثابت</label><input id="gfa-ref" type="text"></div>
+              <div class="fg" id="gfa-day-wrap" style="display:none"><label>اليوم</label><input id="gfa-day" type="text"></div>
+              <div class="fg"><label>كود النموذج</label><select id="gfa-form-code"><option>F-CAF-01-04</option><option>F-CAF-01-05</option></select></div>
+              <div class="fg"><label>تاريخ إصدار النموذج</label><input id="gfa-issue-date" type="text" value="01/01/2021"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><h3>بنود الأصول - 16 صفًا مثل الأصل</h3><span id="gfa-lines-count">0 بند مكتمل</span></div>
+            <div class="gfa-table-wrap">
+              <table class="gfa-entry-table">
+                <thead><tr><th>م</th><th>كود الأصل</th><th>اسم الأصل</th><th>سيريال</th><th>رقم محضر / تقرير الفحص</th><th>الوحدة</th><th>الكمية</th><th>ملاحظات</th></tr></thead>
+                <tbody id="gfa-entry-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card card-body" style="margin-bottom:14px">
+            <h3>الاعتمادات</h3>
+            <div class="gfa-fields">
+              <div class="fg"><label>اسم محاسب / أمين الأصل الثابت</label><input id="gfa-asset-custodian"></div>
+              <div class="fg"><label>اسم الأمن الإداري</label><input id="gfa-security"></div>
+              <div class="fg"><label>اسم الإدارة العليا</label><input id="gfa-management"></div>
+            </div>
+          </div>
+          <div class="card card-body" style="margin-bottom:14px">
+            <h3 id="gfa-driver-title">بيانات السائق والنقل</h3>
+            <div class="gfa-fields">
+              <div class="fg"><label>رقم السيارة</label><input id="gfa-car-no"></div>
+              <div class="fg"><label>اسم السائق</label><input id="gfa-driver-name"></div>
+              <div class="fg"><label>اسم مقاول النقل</label><input id="gfa-carrier"></div>
+              <div class="fg"><label>رقم البطاقة / رخصة ش / ع</label><input id="gfa-driver-id"></div>
+              <div class="fg"><label>العنوان</label><input id="gfa-driver-address"></div>
+              <div class="fg"><label>اسم المستلم</label><input id="gfa-receiver"></div>
+              <div class="fg"><label>ملاحظات الإذن</label><input id="gfa-header-notes"></div>
+            </div>
+          </div>
+          <div class="card card-body">
+            <h3>سجل الأذون المسجلة من هذا النموذج</h3>
+            <div id="gfa-history"><div class="empty-state">لا توجد أذون معروضة حتى الآن.</div></div>
+            <button class="btn btn-ghost btn-sm" id="gfa-refresh-history" type="button">تحديث السجل</button>
+          </div>
+        </div>
+      </div>
     </div><!-- /main -->
   </div><!-- /layout -->
 
