@@ -348,5 +348,5 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',inject,{once:true});
   else inject();
-  window.GIECOFixedAssetForms={setType:setType,printForm:printForm,saveForm:saveForm,loadHistory:loadHistory};
+  window.GIECOFixedAssetForms={setType:setType,printForm:printForm,saveForm:saveForm,loadHistory:loadHistory,refresh:function(){populateSelects();setType(state.type);loadHistory();}};
 })();
